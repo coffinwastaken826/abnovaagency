@@ -8,9 +8,9 @@ import { pageMeta } from '../lib/seo';
 import { site } from '../lib/site';
 
 export const metadata = pageMeta({
-  title: 'Abnova Agency | Digital Marketing That Grows Brands',
+  title: 'Digital Marketing Agency | Abnova Agency',
   description:
-    'SEO, Google Ads, TikTok & YouTube Ads, social media, video, web design, branding and email marketing — one agency, worldwide.',
+    'SEO, Google Ads, TikTok & YouTube Ads, social, video, web design, branding and email marketing from one agency. Get a free quote today.',
   path: '/',
 });
 

@@ -1,9 +1,10 @@
 import ContactForm from '../../components/ContactForm';
-import { pageMeta } from '../../lib/seo';
+import JsonLd from '../../components/JsonLd';
+import { pageMeta, breadcrumbLd, webPageLd } from '../../lib/seo';
 import { site } from '../../lib/site';
 
 export const metadata = pageMeta({
-  title: 'Contact Us | Abnova Agency',
+  title: 'Contact Our Marketing Agency | Abnova Agency',
   description:
     'Talk to Abnova Agency about SEO, ads, social, video, web design, branding or email marketing. Free, no-pressure first conversation, worldwide.',
   path: '/contact/',
@@ -12,6 +13,8 @@ export const metadata = pageMeta({
 export default function Contact() {
   return (
     <>
+      <JsonLd data={breadcrumbLd([['Home', '/'], ['Contact', '/contact/']])} />
+      <JsonLd data={webPageLd({ type: 'ContactPage', name: 'Contact Abnova Agency', description: metadata.description, path: '/contact/' })} />
       <section className="page-hero">
         <div className="wrap">
           <span className="kicker">Contact</span>
@@ -25,17 +28,17 @@ export default function Contact() {
       <section className="section">
         <div className="wrap split">
           <div className="card">
-            <h3 style={{ marginBottom: 20 }}>Send an enquiry</h3>
+            <h2 style={{ marginBottom: 20, fontSize: '1.18rem' }}>Send an enquiry</h2>
             <ContactForm />
           </div>
           <div>
             <div className="card" style={{ marginBottom: 22 }}>
-              <h3 style={{ marginBottom: 12 }}>Email us</h3>
+              <h2 style={{ marginBottom: 12, fontSize: '1.18rem' }}>Email us</h2>
               <p><a href={`mailto:${site.email}`} style={{ color: '#e0104e', fontWeight: 700 }}>{site.email}</a></p>
               <p style={{ marginTop: 10 }}>Prefer to write directly? Email us any time and tell us which service you are interested in.</p>
             </div>
             <div className="card" style={{ marginBottom: 22 }}>
-              <h3 style={{ marginBottom: 12 }}>Call or WhatsApp</h3>
+              <h2 style={{ marginBottom: 12, fontSize: '1.18rem' }}>Call or WhatsApp</h2>
               <p><a href={site.phoneHref} style={{ color: '#e0104e', fontWeight: 700 }}>{site.phoneDisplay}</a></p>
               <p style={{ marginTop: 10 }}>
                 Prefer to message?{' '}
@@ -46,7 +49,7 @@ export default function Contact() {
               </p>
             </div>
             <div className="card" style={{ marginBottom: 22 }}>
-              <h3 style={{ marginBottom: 12 }}>Our address</h3>
+              <h2 style={{ marginBottom: 12, fontSize: '1.18rem' }}>Our address</h2>
               <address style={{ fontStyle: 'normal', color: 'var(--muted)' }}>
                 Unit 1, Westminster Industrial Estate,
                 <br />
@@ -56,7 +59,7 @@ export default function Contact() {
               </address>
             </div>
             <div className="card">
-              <h3 style={{ marginBottom: 12 }}>Working worldwide</h3>
+              <h2 style={{ marginBottom: 12, fontSize: '1.18rem' }}>Working worldwide</h2>
               <p>
                 We deliver strategy, creative and reporting online for clients in any country and
                 time zone. Wherever your customers are, we can help you reach them.

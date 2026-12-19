@@ -22,6 +22,12 @@ export default function sitemap() {
     url: `${site.url}${path}`,
     lastModified,
     changeFrequency: path === '/' ? 'weekly' : 'monthly',
-    priority: path === '/' ? 1 : path.startsWith('/services/') ? 0.8 : 0.6,
+    priority:
+      path === '/' ? 1
+      : path === '/services/' ? 0.9
+      : path.startsWith('/services/') ? 0.8
+      : path === '/contact/' ? 0.7
+      : path === '/privacy/' || path === '/terms/' ? 0.3
+      : 0.6,
   }));
 }

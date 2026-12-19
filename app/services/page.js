@@ -2,22 +2,25 @@ import Link from 'next/link';
 import ServiceCard from '../../components/ServiceCard';
 import ServiceSelect from '../../components/ServiceSelect';
 import { services } from '../../lib/services';
-import { pageMeta } from '../../lib/seo';
+import JsonLd from '../../components/JsonLd';
+import { pageMeta, breadcrumbLd, webPageLd } from '../../lib/seo';
 
 export const metadata = pageMeta({
-  title: 'Our Services | Abnova Agency',
+  title: 'Digital Marketing Services | Abnova Agency',
   description:
-    'Nine digital marketing services under one roof: SEO, Google Ads, TikTok Ads, YouTube Ads, social media, video, web design, branding and email.',
+    'Nine digital marketing services under one roof: SEO, ads, social media, video, web design, branding and email. Get a free quote today.',
   path: '/services/',
 });
 
 export default function Services() {
   return (
     <>
+      <JsonLd data={breadcrumbLd([['Home', '/'], ['Services', '/services/']])} />
+      <JsonLd data={webPageLd({ type: 'CollectionPage', name: 'Digital Marketing Services', description: metadata.description, path: '/services/' })} />
       <section className="page-hero">
         <div className="wrap">
           <span className="kicker">Our Services</span>
-          <h1>Digital marketing, <span className="grad-text">done properly</span></h1>
+          <h1>Digital marketing services, <span className="grad-text">done properly</span></h1>
           <p className="lead">
             Nine services, one team, one goal: turning attention into customers. Start with a single
             service or let us run the full growth system for your brand.
@@ -27,6 +30,10 @@ export default function Services() {
       </section>
       <section className="section">
         <div className="wrap">
+          <div className="section-head">
+            <span className="kicker">What We Do</span>
+            <h2>Explore our nine <span className="grad-text">services</span></h2>
+          </div>
           <div className="grid grid-3">
             {services.map((s, i) => <ServiceCard key={s.slug} s={s} num={i + 1} />)}
           </div>

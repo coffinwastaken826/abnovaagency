@@ -1,5 +1,11 @@
 import Link from 'next/link';
 
+export const metadata = {
+  title: 'Page Not Found | Abnova Agency',
+  description: 'The page you are looking for does not exist or has moved. Explore Abnova Agency digital marketing services instead.',
+  robots: { index: false, follow: true },
+};
+
 export default function NotFound() {
   return (
     <section className="page-hero" style={{ paddingBottom: 90 }}>

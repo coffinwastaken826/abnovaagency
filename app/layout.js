@@ -23,7 +23,7 @@ const inter = Inter({
 
 export const metadata = {
   metadataBase: new URL(site.url),
-  title: 'Abnova Agency | Digital Marketing That Grows Brands',
+  title: 'Digital Marketing Agency | Abnova Agency',
   description: site.description,
   icons: {
     icon: [

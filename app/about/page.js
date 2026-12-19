@@ -1,8 +1,9 @@
 import Link from 'next/link';
-import { pageMeta } from '../../lib/seo';
+import JsonLd from '../../components/JsonLd';
+import { pageMeta, breadcrumbLd, webPageLd } from '../../lib/seo';
 
 export const metadata = pageMeta({
-  title: 'About Us | Abnova Agency',
+  title: 'About Our Digital Marketing Agency | Abnova Agency',
   description:
     'Abnova Agency is a digital marketing agency built on one idea: marketing measured by customers, not clicks. SEO, ads, social, video, web and more.',
   path: '/about/',
@@ -11,6 +12,8 @@ export const metadata = pageMeta({
 export default function About() {
   return (
     <>
+      <JsonLd data={breadcrumbLd([['Home', '/'], ['About', '/about/']])} />
+      <JsonLd data={webPageLd({ type: 'AboutPage', name: 'About Abnova Agency', description: metadata.description, path: '/about/' })} />
       <section className="page-hero">
         <div className="wrap">
           <span className="kicker">About Us</span>

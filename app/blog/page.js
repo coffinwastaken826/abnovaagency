@@ -1,9 +1,10 @@
 import Link from 'next/link';
 import { posts } from '../../lib/posts';
-import { pageMeta } from '../../lib/seo';
+import JsonLd from '../../components/JsonLd';
+import { pageMeta, breadcrumbLd, webPageLd } from '../../lib/seo';
 
 export const metadata = pageMeta({
-  title: 'Blog | Abnova Agency',
+  title: 'Digital Marketing Blog & Guides | Abnova Agency',
   description:
     'Practical digital marketing guides from Abnova Agency: SEO, Google Ads, TikTok, YouTube, social media, video, web design, branding and email.',
   path: '/blog/',
@@ -12,6 +13,8 @@ export const metadata = pageMeta({
 export default function Blog() {
   return (
     <>
+      <JsonLd data={breadcrumbLd([['Home', '/'], ['Blog', '/blog/']])} />
+      <JsonLd data={webPageLd({ type: 'CollectionPage', name: 'Digital Marketing Blog & Guides', description: metadata.description, path: '/blog/' })} />
       <section className="page-hero">
         <div className="wrap">
           <span className="kicker">Blog</span>
@@ -21,6 +24,10 @@ export default function Blog() {
       </section>
       <section className="section">
         <div className="wrap">
+          <div className="section-head">
+            <span className="kicker">Guides</span>
+            <h2>Latest digital marketing <span className="grad-text">guides</span></h2>
+          </div>
           <div className="grid grid-3">
             {posts.map((p) => (
               <Link key={p.slug} href={`/blog/${p.slug}/`} className="card blog-card" style={{ display: 'block' }}>

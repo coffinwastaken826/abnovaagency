@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import JsonLd from '../../../components/JsonLd';
 import { posts, postBySlug } from '../../../lib/posts';
 import { serviceBySlug } from '../../../lib/services';
-import { pageMeta } from '../../../lib/seo';
+import { pageMeta, breadcrumbLd } from '../../../lib/seo';
 import { site } from '../../../lib/site';
 
 export function generateStaticParams() {
@@ -14,8 +14,15 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const p = postBySlug(slug);
   if (!p) return {};
-  const title = p.title.length <= 45 ? `${p.title} | Abnova Agency` : p.title;
-  return pageMeta({ title, description: p.excerpt.slice(0, 150), path: `/blog/${p.slug}/` });
+  const title = p.metaTitle || `${p.title} | Abnova Agency`;
+  return pageMeta({
+    title,
+    description: p.excerpt,
+    path: `/blog/${p.slug}/`,
+    type: 'article',
+    publishedTime: p.date,
+    modifiedTime: p.date,
+  });
 }
 
 export default async function BlogPost({ params }) {
@@ -31,20 +38,24 @@ export default async function BlogPost({ params }) {
     headline: p.title,
     description: p.excerpt,
     datePublished: p.date,
-    author: { '@type': 'Organization', name: site.name },
-    publisher: { '@type': 'Organization', name: site.name, logo: { '@type': 'ImageObject', url: `${site.url}/assets/logo.png` } },
+    dateModified: p.date,
+    inLanguage: 'en-GB',
+    image: `${site.url}/assets/og-image.png`,
+    author: { '@id': `${site.url}/#organization` },
+    publisher: { '@id': `${site.url}/#organization` },
     mainEntityOfPage: `${site.url}/blog/${p.slug}/`,
   };
 
   return (
     <>
       <JsonLd data={articleLd} />
+      <JsonLd data={breadcrumbLd([['Home', '/'], ['Blog', '/blog/'], [p.title, `/blog/${p.slug}/`]])} />
       <section className="page-hero">
         <div className="wrap" style={{ maxWidth: 860 }}>
           <span className="kicker">Blog{svc ? ` · ${svc.short}` : ''}</span>
           <h1>{p.title}</h1>
           <p style={{ color: 'var(--faint)', fontWeight: 700 }}>
-            {new Date(p.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })} · {site.name}
+            <time dateTime={p.date}>{new Date(p.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</time> · {site.name}
           </p>
         </div>
       </section>

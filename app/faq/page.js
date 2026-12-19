@@ -1,9 +1,9 @@
 import Link from 'next/link';
 import JsonLd from '../../components/JsonLd';
-import { pageMeta } from '../../lib/seo';
+import { pageMeta, breadcrumbLd } from '../../lib/seo';
 
 export const metadata = pageMeta({
-  title: 'FAQ | Abnova Agency',
+  title: 'Digital Marketing FAQ | Abnova Agency',
   description:
     'Answers about working with Abnova Agency: services, process, budgets, timelines and worldwide delivery for digital marketing.',
   path: '/faq/',
@@ -36,6 +36,7 @@ export default function Faq() {
   return (
     <>
       <JsonLd data={faqLd} />
+      <JsonLd data={breadcrumbLd([['Home', '/'], ['FAQ', '/faq/']])} />
       <section className="page-hero">
         <div className="wrap">
           <span className="kicker">FAQ</span>

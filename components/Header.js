@@ -9,11 +9,11 @@ export default function Header() {
     <header className="site">
       <div className="wrap nav">
         <Link href="/" className="logo" aria-label={`${site.name} home`}>
-          <img src="/assets/logo.png" alt="" width="40" height="40" />
+          <img src="/assets/logo.png" alt="Abnova Agency logo" width="40" height="40" />
           <span>Abnova <em>Agency</em></span>
         </Link>
         <button className="burger" aria-label="Toggle menu" aria-expanded={open} onClick={() => setOpen(!open)}>☰</button>
-        <nav className={`nav-links${open ? ' open' : ''}`}>
+        <nav aria-label="Primary" className={`nav-links${open ? ' open' : ''}`}>
           {nav.map((n) => (
             <Link key={n.href} href={n.href} onClick={() => setOpen(false)}>{n.label}</Link>
           ))}

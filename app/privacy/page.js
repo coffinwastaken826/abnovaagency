@@ -1,4 +1,5 @@
-import { pageMeta } from '../../lib/seo';
+import JsonLd from '../../components/JsonLd';
+import { pageMeta, breadcrumbLd, webPageLd } from '../../lib/seo';
 import { site } from '../../lib/site';
 
 export const metadata = pageMeta({
@@ -10,6 +11,8 @@ export const metadata = pageMeta({
 export default function Privacy() {
   return (
     <>
+      <JsonLd data={breadcrumbLd([['Home', '/'], ['Privacy Policy', '/privacy/']])} />
+      <JsonLd data={webPageLd({ name: 'Privacy Policy', description: metadata.description, path: '/privacy/' })} />
       <section className="page-hero">
         <div className="wrap" style={{ maxWidth: 860 }}>
           <span className="kicker">Legal</span>

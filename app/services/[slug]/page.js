@@ -3,7 +3,8 @@ import { notFound } from 'next/navigation';
 import ServiceCard from '../../../components/ServiceCard';
 import JsonLd from '../../../components/JsonLd';
 import { services, serviceBySlug } from '../../../lib/services';
-import { pageMeta } from '../../../lib/seo';
+import { pageMeta, breadcrumbLd } from '../../../lib/seo';
+import { posts } from '../../../lib/posts';
 import { site } from '../../../lib/site';
 
 export function generateStaticParams() {
@@ -21,7 +22,9 @@ export default async function ServicePage({ params }) {
   const { slug } = await params;
   const s = serviceBySlug(slug);
   if (!s) notFound();
-  const others = services.filter((x) => x.slug !== s.slug).slice(0, 3);
+  const idx = services.findIndex((x) => x.slug === s.slug);
+  const others = [1, 2, 3].map((n) => services[(idx + n) % services.length]);
+  const guide = posts.find((p) => p.service === s.slug);
 
   const serviceLd = {
     '@context': 'https://schema.org',
@@ -29,7 +32,8 @@ export default async function ServicePage({ params }) {
     name: s.title,
     description: s.blurb,
     url: `${site.url}/services/${s.slug}/`,
-    provider: { '@type': 'Organization', name: site.name, url: `${site.url}/` },
+    serviceType: s.title,
+    provider: { '@id': `${site.url}/#organization` },
     areaServed: 'Worldwide',
   };
   const faqLd = {
@@ -46,6 +50,7 @@ export default async function ServicePage({ params }) {
     <>
       <JsonLd data={serviceLd} />
       <JsonLd data={faqLd} />
+      <JsonLd data={breadcrumbLd([['Home', '/'], ['Services', '/services/'], [s.title, `/services/${s.slug}/`]])} />
       <section className="page-hero">
         <div className="wrap">
           <span className="kicker">{s.short}</span>
@@ -116,6 +121,14 @@ export default async function ServicePage({ params }) {
           <div className="grid grid-3">
             {others.map((o) => <ServiceCard key={o.slug} s={o} />)}
           </div>
+          {guide && (
+            <p style={{ marginTop: 30, textAlign: 'center' }}>
+              Read our guide:{' '}
+              <Link href={`/blog/${guide.slug}/`} style={{ color: '#e0104e', fontWeight: 700 }}>
+                {guide.title} →
+              </Link>
+            </p>
+          )}
           <div className="cta" style={{ marginTop: 54 }}>
             <h2>Ready to talk {s.short}?</h2>
             <p>Tell us about your business and goals. We will reply with honest next steps and a plan that fits your budget.</p>

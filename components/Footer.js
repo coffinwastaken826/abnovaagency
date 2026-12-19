@@ -9,7 +9,7 @@ export default function Footer() {
         <div className="foot">
           <div>
             <Link href="/" className="logo">
-              <img src="/assets/logo.png" alt="" width="40" height="40" />
+              <img src="/assets/logo.png" alt="Abnova Agency logo" width="40" height="40" />
               <span>Abnova <em>Agency</em></span>
             </Link>
             <p style={{ marginTop: 16, maxWidth: 320 }}>
@@ -26,25 +26,25 @@ export default function Footer() {
               {site.address.display}
             </address>
           </div>
-          <div>
-            <h4>Services</h4>
+          <nav aria-label="Services">
+            <p className="foot-head">Services</p>
             <ul>
               {services.slice(0, 5).map((s) => (
                 <li key={s.slug}><Link href={`/services/${s.slug}/`}>{s.short}</Link></li>
               ))}
             </ul>
-          </div>
-          <div>
-            <h4>More Services</h4>
+          </nav>
+          <nav aria-label="More services">
+            <p className="foot-head">More Services</p>
             <ul>
               {services.slice(5).map((s) => (
                 <li key={s.slug}><Link href={`/services/${s.slug}/`}>{s.short}</Link></li>
               ))}
               <li><Link href="/services/">All Services</Link></li>
             </ul>
-          </div>
-          <div>
-            <h4>Company</h4>
+          </nav>
+          <nav aria-label="Company">
+            <p className="foot-head">Company</p>
             <ul>
               <li><Link href="/about/">About Us</Link></li>
               <li><Link href="/blog/">Blog</Link></li>
@@ -53,7 +53,7 @@ export default function Footer() {
               <li><Link href="/privacy/">Privacy Policy</Link></li>
               <li><Link href="/terms/">Terms of Service</Link></li>
             </ul>
-          </div>
+          </nav>
         </div>
         <div className="foot-bottom">
           <span>© {new Date().getFullYear()} {site.name}. All rights reserved.</span>
