@@ -37,6 +37,7 @@ export default function Home() {
       <JsonLd data={faqLd} />
       <section className="hero">
         <ThreeHero />
+        <div className="hero-scrim" aria-hidden="true" />
         <div className="wrap hero-inner">
           <span className="kicker">Welcome to Abnova Agency</span>
           <h1>Digital Marketing <span className="grad-text">Agency</span></h1>
