@@ -17,7 +17,18 @@ export default function Services() {
     <>
       <JsonLd data={breadcrumbLd([['Home', '/'], ['Services', '/services/']])} />
       <JsonLd data={webPageLd({ type: 'CollectionPage', name: 'Digital Marketing Services', description: metadata.description, path: '/services/' })} />
-      <section className="page-hero">
+      <section className="page-hero has-img">
+        <img
+          className="page-hero-bg"
+          src="/images/services-hero.webp"
+          srcSet="/images/services-hero-768.webp 768w, /images/services-hero-1280.webp 1280w, /images/services-hero.webp 1920w"
+          sizes="100vw"
+          alt="Digital marketing team collaborating around a table with growth charts on large screens in a bright office"
+          width="1920"
+          height="900"
+          fetchPriority="high"
+          decoding="async"
+        />
         <div className="wrap">
           <span className="kicker">Our Services</span>
           <h1>Digital marketing services, <span className="grad-text">done properly</span></h1>
