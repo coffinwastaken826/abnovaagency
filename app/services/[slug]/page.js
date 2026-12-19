@@ -33,6 +33,7 @@ export default async function ServicePage({ params }) {
     description: s.blurb,
     url: `${site.url}/services/${s.slug}/`,
     serviceType: s.title,
+    image: `${site.url}${s.image}`,
     provider: { '@id': `${site.url}/#organization` },
     areaServed: 'Worldwide',
   };
@@ -73,12 +74,26 @@ export default async function ServicePage({ params }) {
               {s.benefits.map((b) => <li key={b}>{b}</li>)}
             </ul>
           </div>
-          <div className="card">
-            <h3 style={{ marginBottom: 16 }}>What&apos;s included</h3>
-            <ul className="checks">
-              {s.includes.map((item) => <li key={item}>{item}</li>)}
-            </ul>
-            <Link href="/contact/" className="btn btn-grad" style={{ marginTop: 24 }}>Get a Free Quote →</Link>
+          <div>
+            <figure className="service-photo">
+              <img
+                src={s.image}
+                srcSet={`${s.image.replace('.webp', '-768.webp')} 768w, ${s.image} 1200w`}
+                sizes="(max-width: 860px) 92vw, 540px"
+                alt={s.imageAlt}
+                width="1200"
+                height="800"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+            <div className="card">
+              <h3 style={{ marginBottom: 16 }}>What&apos;s included</h3>
+              <ul className="checks">
+                {s.includes.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+              <Link href="/contact/" className="btn btn-grad" style={{ marginTop: 24 }}>Get a Free Quote →</Link>
+            </div>
           </div>
         </div>
       </section>
