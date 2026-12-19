@@ -156,7 +156,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section dark packages-band">
+      <section className="section packages-band packages-light">
         <div className="wrap">
           <div className="section-head">
             <span className="kicker">Our Packages</span>
