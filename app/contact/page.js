@@ -34,15 +34,15 @@ export default function Contact() {
           <div>
             <div className="card" style={{ marginBottom: 22 }}>
               <h2 style={{ marginBottom: 12, fontSize: '1.18rem' }}>Email us</h2>
-              <p><a href={`mailto:${site.email}`} style={{ color: '#e0104e', fontWeight: 700 }}>{site.email}</a></p>
+              <p><a href={`mailto:${site.email}`} style={{ color: '#e51f40', fontWeight: 700 }}>{site.email}</a></p>
               <p style={{ marginTop: 10 }}>Prefer to write directly? Email us any time and tell us which service you are interested in.</p>
             </div>
             <div className="card" style={{ marginBottom: 22 }}>
               <h2 style={{ marginBottom: 12, fontSize: '1.18rem' }}>Call or WhatsApp</h2>
-              <p><a href={site.phoneHref} style={{ color: '#e0104e', fontWeight: 700 }}>{site.phoneDisplay}</a></p>
+              <p><a href={site.phoneHref} style={{ color: '#e51f40', fontWeight: 700 }}>{site.phoneDisplay}</a></p>
               <p style={{ marginTop: 10 }}>
                 Prefer to message?{' '}
-                <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer" style={{ color: '#e0104e', fontWeight: 700 }}>
+                <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer" style={{ color: '#e51f40', fontWeight: 700 }}>
                   WhatsApp us on {site.whatsappDisplay}
                 </a>{' '}
                 and we will get back to you as soon as we can.

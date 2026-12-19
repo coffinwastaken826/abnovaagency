@@ -62,7 +62,7 @@ export default function Terms() {
           <h2>Contact</h2>
           <p>
             Questions about these terms can be sent to{' '}
-            <a href={`mailto:${site.email}`} style={{ color: '#e0104e', fontWeight: 700 }}>{site.email}</a>.
+            <a href={`mailto:${site.email}`} style={{ color: '#e51f40', fontWeight: 700 }}>{site.email}</a>.
           </p>
         </div>
       </section>

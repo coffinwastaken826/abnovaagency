@@ -124,7 +124,7 @@ export default async function ServicePage({ params }) {
           {guide && (
             <p style={{ marginTop: 30, textAlign: 'center' }}>
               Read our guide:{' '}
-              <Link href={`/blog/${guide.slug}/`} style={{ color: '#e0104e', fontWeight: 700 }}>
+              <Link href={`/blog/${guide.slug}/`} style={{ color: '#e51f40', fontWeight: 700 }}>
                 {guide.title} →
               </Link>
             </p>

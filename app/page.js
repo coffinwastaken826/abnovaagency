@@ -176,18 +176,18 @@ export default function Home() {
               <div>{a}</div>
             </details>
           ))}
-          <p style={{ marginTop: 18 }}><Link href="/faq/" style={{ color: '#e0104e', fontWeight: 700 }}>See all FAQs</Link></p>
+          <p style={{ marginTop: 18 }}><Link href="/faq/" style={{ color: '#e51f40', fontWeight: 700 }}>See all FAQs</Link></p>
         </div>
       </section>
 
       <section className="section" style={{ paddingTop: 10 }}>
         <div className="wrap">
           <div className="cta">
-            <span className="kicker" style={{ color: '#ff5c86' }}>Start Today</span>
+            <span className="kicker" style={{ color: '#ec5f77' }}>Start Today</span>
             <h2 style={{ marginTop: 16 }}>Let&apos;s get your <span className="grad-text">project started</span></h2>
             <p>Tell us where you are and where you want to be. We will reply with honest next steps and a plan that fits your budget.</p>
             <Link href="/contact/" className="btn btn-grad">Get a Free Quote</Link>
-            <p style={{ marginTop: 16, fontSize: '.92rem' }}>Prefer email? <a href={`mailto:${site.email}`} style={{ color: '#e0104e', fontWeight: 700 }}>{site.email}</a></p>
+            <p style={{ marginTop: 16, fontSize: '.92rem' }}>Prefer email? <a href={`mailto:${site.email}`} style={{ color: '#e51f40', fontWeight: 700 }}>{site.email}</a></p>
           </div>
         </div>
       </section>

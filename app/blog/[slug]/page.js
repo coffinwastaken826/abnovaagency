@@ -69,7 +69,7 @@ export default async function BlogPost({ params }) {
           ))}
           {svc && (
             <p style={{ marginTop: 26 }}>
-              <Link href={`/services/${svc.slug}/`} style={{ color: '#e0104e', fontWeight: 700 }}>
+              <Link href={`/services/${svc.slug}/`} style={{ color: '#e51f40', fontWeight: 700 }}>
                 Explore our {svc.title} service →
               </Link>
             </p>

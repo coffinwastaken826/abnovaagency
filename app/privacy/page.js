@@ -50,7 +50,7 @@ export default function Privacy() {
           <p>
             You may ask us what personal information we hold about you, request corrections, or ask us
             to delete it, subject to any legal obligations. To make a request, contact us at{' '}
-            <a href={`mailto:${site.email}`} style={{ color: '#e0104e', fontWeight: 700 }}>{site.email}</a>.
+            <a href={`mailto:${site.email}`} style={{ color: '#e51f40', fontWeight: 700 }}>{site.email}</a>.
           </p>
           <h2>Changes to this policy</h2>
           <p>
