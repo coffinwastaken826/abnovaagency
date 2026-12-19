@@ -225,3 +225,9 @@ footer.site p{color:var(--muted-dark)}
 .service-picker select:hover,.form select:hover{border-color:var(--accent)}
 .service-picker select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(230,43,74,.18)}
 .service-picker select option,.form select option{color:var(--ink);background:#fff}
+
+/* Blog category jump chips + anchored service sections */
+.chip-bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.chip-link{display:inline-flex;align-items:center;min-height:44px;padding:9px 20px;border-radius:999px;border:1.5px solid rgba(255,255,255,.45);color:#fff;font-family:var(--font-head);font-weight:700;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;transition:background .2s,border-color .2s,color .2s}
+.chip-link:hover{background:var(--accent-strong);border-color:var(--accent-strong);color:#fff}
+.blog-section{scroll-margin-top:110px}

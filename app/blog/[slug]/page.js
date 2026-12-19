@@ -21,8 +21,27 @@ export async function generateMetadata({ params }) {
     path: `/blog/${p.slug}/`,
     type: 'article',
     publishedTime: p.date,
-    modifiedTime: p.date,
+    modifiedTime: p.modified || p.date,
+    imageAlt: `${p.title} — ${site.name} digital marketing guide`,
   });
+}
+
+// Render [anchor text](/path/) inline links inside plain-text paragraphs.
+function Rich({ text }) {
+  const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
+  return (
+    <>
+      {parts.map((part, i) => {
+        const m = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+        if (!m) return part;
+        return (
+          <Link key={i} href={m[2]} style={{ color: '#e51f40', fontWeight: 600 }}>
+            {m[1]}
+          </Link>
+        );
+      })}
+    </>
+  );
 }
 
 export default async function BlogPost({ params }) {
@@ -30,7 +49,10 @@ export default async function BlogPost({ params }) {
   const p = postBySlug(slug);
   if (!p) notFound();
   const svc = serviceBySlug(p.service);
-  const others = posts.filter((x) => x.slug !== p.slug).slice(0, 3);
+  const siblings = posts
+    .filter((x) => x.service === p.service && x.slug !== p.slug)
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, 3);
 
   const articleLd = {
     '@context': 'https://schema.org',
@@ -38,18 +60,32 @@ export default async function BlogPost({ params }) {
     headline: p.title,
     description: p.excerpt,
     datePublished: p.date,
-    dateModified: p.date,
+    dateModified: p.modified || p.date,
     inLanguage: 'en-GB',
     image: `${site.url}/assets/og-image.png`,
     author: { '@id': `${site.url}/#organization` },
     publisher: { '@id': `${site.url}/#organization` },
     mainEntityOfPage: `${site.url}/blog/${p.slug}/`,
+    ...(p.keyword ? { keywords: p.keyword } : {}),
   };
+
+  const faqLd = p.faqs?.length
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: p.faqs.map(([q, a]) => ({
+          '@type': 'Question',
+          name: q,
+          acceptedAnswer: { '@type': 'Answer', text: a },
+        })),
+      }
+    : null;
 
   return (
     <>
       <JsonLd data={articleLd} />
-      <JsonLd data={breadcrumbLd([['Home', '/'], ['Blog', '/blog/'], [p.title, `/blog/${p.slug}/`]])} />
+      {faqLd && <JsonLd data={faqLd} />}
+      <JsonLd data={breadcrumbLd([['Home', '/'], ['Blog', '/blog/'], ...(svc ? [[`${svc.short} Guides`, `/blog/#${svc.slug}`]] : []), [p.title, `/blog/${p.slug}/`]])} />
       <section className="page-hero">
         <div className="wrap" style={{ maxWidth: 860 }}>
           <span className="kicker">Blog{svc ? ` · ${svc.short}` : ''}</span>
@@ -64,13 +100,28 @@ export default async function BlogPost({ params }) {
           {p.sections.map((sec) => (
             <div key={sec.heading}>
               {sec.heading !== 'Introduction' && <h2>{sec.heading}</h2>}
-              {sec.paragraphs.map((para, i) => <p key={i}>{para}</p>)}
+              {sec.paragraphs.map((para, i) => <p key={i}><Rich text={para} /></p>)}
             </div>
           ))}
+          {p.faqs?.length > 0 && (
+            <div>
+              <h2>Frequently asked questions</h2>
+              {p.faqs.map(([q, a]) => (
+                <div key={q}>
+                  <h3>{q}</h3>
+                  <p><Rich text={a} /></p>
+                </div>
+              ))}
+            </div>
+          )}
           {svc && (
             <p style={{ marginTop: 26 }}>
               <Link href={`/services/${svc.slug}/`} style={{ color: '#e51f40', fontWeight: 700 }}>
                 Explore our {svc.title} service →
+              </Link>
+              {' · '}
+              <Link href={`/blog/#${svc.slug}`} style={{ color: '#e51f40', fontWeight: 700 }}>
+                More {svc.short} guides →
               </Link>
             </p>
           )}
@@ -81,7 +132,7 @@ export default async function BlogPost({ params }) {
           </div>
           <h2 style={{ marginTop: 54 }}>Keep reading</h2>
           <div className="grid grid-3" style={{ marginTop: 22 }}>
-            {others.map((o) => (
+            {siblings.map((o) => (
               <Link key={o.slug} href={`/blog/${o.slug}/`} className="card blog-card" style={{ display: 'block' }}>
                 <h3 style={{ marginBottom: 10 }}>{o.title}</h3>
                 <p>{o.excerpt}</p>

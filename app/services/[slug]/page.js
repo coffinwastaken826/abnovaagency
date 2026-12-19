@@ -127,6 +127,10 @@ export default async function ServicePage({ params }) {
               <Link href={`/blog/${guide.slug}/`} style={{ color: '#e51f40', fontWeight: 700 }}>
                 {guide.title} →
               </Link>
+              {' · '}
+              <Link href={`/blog/#${s.slug}`} style={{ color: '#e51f40', fontWeight: 700 }}>
+                All {s.short} guides →
+              </Link>
             </p>
           )}
           <div className="cta" style={{ marginTop: 54 }}>

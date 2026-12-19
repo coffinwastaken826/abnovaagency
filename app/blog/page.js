@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { posts } from '../../lib/posts';
+import { services } from '../../lib/services';
 import JsonLd from '../../components/JsonLd';
 import { pageMeta, breadcrumbLd, webPageLd } from '../../lib/seo';
 
@@ -10,7 +11,17 @@ export const metadata = pageMeta({
   path: '/blog/',
 });
 
+const fmt = (d) =>
+  new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
 export default function Blog() {
+  const byService = services.map((s) => ({
+    service: s,
+    items: posts
+      .filter((p) => p.service === s.slug)
+      .sort((a, b) => b.date.localeCompare(a.date)),
+  }));
+
   return (
     <>
       <JsonLd data={breadcrumbLd([['Home', '/'], ['Blog', '/blog/']])} />
@@ -19,27 +30,40 @@ export default function Blog() {
         <div className="wrap">
           <span className="kicker">Blog</span>
           <h1>Marketing guides that <span className="grad-text">actually help</span></h1>
-          <p className="lead">Plain-language guides to every service we offer — what works, what wastes money, and how to get results.</p>
-        </div>
-      </section>
-      <section className="section">
-        <div className="wrap">
-          <div className="section-head">
-            <span className="kicker">Guides</span>
-            <h2>Latest digital marketing <span className="grad-text">guides</span></h2>
-          </div>
-          <div className="grid grid-3">
-            {posts.map((p) => (
-              <Link key={p.slug} href={`/blog/${p.slug}/`} className="card blog-card" style={{ display: 'block' }}>
-                <time dateTime={p.date}>{new Date(p.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</time>
-                <h3 style={{ margin: '10px 0' }}>{p.title}</h3>
-                <p>{p.excerpt}</p>
-                <span className="more">Read the guide →</span>
-              </Link>
+          <p className="lead">Plain-language guides to every service we offer — what works, what wastes money, and how to get results. Pick a topic:</p>
+          <nav className="chip-bar" aria-label="Blog categories">
+            {byService.map(({ service: s }) => (
+              <a key={s.slug} href={`#${s.slug}`} className="chip-link">{s.short}</a>
             ))}
-          </div>
+          </nav>
         </div>
       </section>
+      {byService.map(({ service: s, items }, i) => (
+        <section key={s.slug} id={s.slug} className={`section blog-section${i % 2 ? ' soft' : ''}`}>
+          <div className="wrap">
+            <div className="section-head">
+              <span className="kicker">{s.short} Guides</span>
+              <h2>{s.title} <span className="grad-text">guides</span></h2>
+              <p className="lead" style={{ marginTop: 14 }}>
+                {s.blurb}{' '}
+                <Link href={`/services/${s.slug}/`} style={{ color: '#e51f40', fontWeight: 700 }}>
+                  Explore the service →
+                </Link>
+              </p>
+            </div>
+            <div className="grid grid-3">
+              {items.map((p) => (
+                <Link key={p.slug} href={`/blog/${p.slug}/`} className="card blog-card" style={{ display: 'block' }}>
+                  <time dateTime={p.date}>{fmt(p.date)}</time>
+                  <h3 style={{ margin: '10px 0' }}>{p.title}</h3>
+                  <p>{p.excerpt}</p>
+                  <span className="more">Read the guide →</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      ))}
     </>
   );
 }

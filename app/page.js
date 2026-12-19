@@ -154,7 +154,7 @@ export default function Home() {
             <h2>Guides that help you <span className="grad-text">grow smarter</span></h2>
           </div>
           <div className="grid grid-3">
-            {posts.slice(0, 3).map((post) => (
+            {[...posts].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3).map((post) => (
               <Link key={post.slug} href={`/blog/${post.slug}/`} className="card blog-card" style={{ display: 'block' }}>
                 <time dateTime={post.date}>{new Date(post.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</time>
                 <h3>{post.title}</h3>
