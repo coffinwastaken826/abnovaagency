@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import ServiceCard from '../../components/ServiceCard';
+import ServiceSelect from '../../components/ServiceSelect';
 import { services } from '../../lib/services';
 import { pageMeta } from '../../lib/seo';
 
@@ -21,6 +22,7 @@ export default function Services() {
             Nine services, one team, one goal: turning attention into customers. Start with a single
             service or let us run the full growth system for your brand.
           </p>
+          <ServiceSelect />
         </div>
       </section>
       <section className="section">

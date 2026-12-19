@@ -1,6 +1,6 @@
 # Abnova Agency
 
-Digital marketing agency website — Next.js (App Router, JavaScript, static export) + Three.js animated hero. White + cobalt + lime identity.
+Digital marketing agency website — Next.js (App Router, JavaScript, static export) + Three.js animated hero. Deep burgundy + peach premium serif identity.
 
 - Domain: https://www.abnovaagency.com
 - Vercel project name: `abnovaagency` (abnovaagency.vercel.app)
