@@ -18,8 +18,13 @@ export default function Footer() {
             <p style={{ marginTop: 14 }}>
               <a href={`mailto:${site.email}`}>{site.email}</a>
               <br />
-              <span>{site.phoneDisplay}</span>
+              <a href={site.phoneHref}>{site.phoneDisplay}</a>
+              {' · '}
+              <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer">WhatsApp</a>
             </p>
+            <address style={{ marginTop: 12, fontStyle: 'normal', color: 'var(--muted)', fontSize: '.95rem', maxWidth: 320 }}>
+              {site.address.display}
+            </address>
           </div>
           <div>
             <h4>Services</h4>

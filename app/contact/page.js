@@ -36,8 +36,24 @@ export default function Contact() {
             </div>
             <div className="card" style={{ marginBottom: 22 }}>
               <h3 style={{ marginBottom: 12 }}>Call or WhatsApp</h3>
-              <p>{site.phoneDisplay}</p>
-              <p style={{ marginTop: 10 }}>{site.whatsappDisplay} — message us and we will get back to you as soon as we can.</p>
+              <p><a href={site.phoneHref} style={{ color: '#ffb03a', fontWeight: 800 }}>{site.phoneDisplay}</a></p>
+              <p style={{ marginTop: 10 }}>
+                Prefer to message?{' '}
+                <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer" style={{ color: '#ffb03a', fontWeight: 800 }}>
+                  WhatsApp us on {site.whatsappDisplay}
+                </a>{' '}
+                and we will get back to you as soon as we can.
+              </p>
+            </div>
+            <div className="card" style={{ marginBottom: 22 }}>
+              <h3 style={{ marginBottom: 12 }}>Our address</h3>
+              <address style={{ fontStyle: 'normal', color: 'var(--muted)' }}>
+                Unit 1, Westminster Industrial Estate,
+                <br />
+                Cradley Road, DY2 9SW,
+                <br />
+                West Midlands, United Kingdom
+              </address>
             </div>
             <div className="card">
               <h3 style={{ marginBottom: 12 }}>Working worldwide</h3>
