@@ -55,7 +55,7 @@ export default function About() {
             </p>
           </div>
           <div>
-            <div className="stats" style={{ gridTemplateColumns: '1fr 1fr' }}>
+            <div className="stats stats-2">
               <div className="stat"><b>9</b><span>Core Services</span></div>
               <div className="stat"><b>Worldwide</b><span>Delivery</span></div>
               <div className="stat"><b>1 Team</b><span>Strategy to Delivery</span></div>

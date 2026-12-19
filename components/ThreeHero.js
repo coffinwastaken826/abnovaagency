@@ -2,7 +2,7 @@
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 
-// Animated WebGL hero: floating coral/pink orbs, rings and particles.
+// Animated WebGL hero: floating cobalt/lime orbs, rings and particles on white.
 // Performance-safe: capped DPR, fewer particles on mobile, pauses when
 // the tab is hidden, respects prefers-reduced-motion, and silently
 // falls back to the CSS gradient hero if WebGL is unavailable.
@@ -31,7 +31,7 @@ export default function ThreeHero() {
     const group = new THREE.Group();
     scene.add(group);
 
-    const palette = [0xffb03a, 0xff5a3c, 0xff2e7e, 0xff7a59, 0xd6336c];
+    const palette = [0x2545e0, 0x4d6ef5, 0xa3e635, 0x7d9bff, 0xc8f169];
 
     // Floating orbs
     const orbs = [];
@@ -43,9 +43,9 @@ export default function ThreeHero() {
         roughness: 0.28,
         metalness: 0.15,
         emissive: palette[i % palette.length],
-        emissiveIntensity: 0.35,
+        emissiveIntensity: 0.16,
         transparent: true,
-        opacity: 0.92,
+        opacity: 0.95,
       });
       const orb = new THREE.Mesh(new THREE.SphereGeometry(r, 32, 32), mat);
       orb.position.set(
@@ -64,7 +64,7 @@ export default function ThreeHero() {
       const mat = new THREE.MeshBasicMaterial({
         color: palette[(i + 1) % palette.length],
         transparent: true,
-        opacity: 0.5 - i * 0.11,
+        opacity: 0.38 - i * 0.09,
       });
       const ring = new THREE.Mesh(new THREE.TorusGeometry(2.1 + i * 0.85, 0.022, 12, 140), mat);
       ring.position.set(3.9, 0.4, -1.6);
@@ -85,15 +85,15 @@ export default function ThreeHero() {
     pGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
     const particles = new THREE.Points(
       pGeo,
-      new THREE.PointsMaterial({ color: 0xff9d7a, size: 0.045, transparent: true, opacity: 0.75 })
+      new THREE.PointsMaterial({ color: 0x2545e0, size: 0.045, transparent: true, opacity: 0.42 })
     );
     group.add(particles);
 
-    scene.add(new THREE.AmbientLight(0xffffff, 0.55));
-    const key = new THREE.PointLight(0xff5a3c, 60, 30);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.85));
+    const key = new THREE.PointLight(0x2545e0, 45, 30);
     key.position.set(5, 4, 6);
     scene.add(key);
-    const fill = new THREE.PointLight(0xff2e7e, 40, 30);
+    const fill = new THREE.PointLight(0xa3e635, 26, 30);
     fill.position.set(-6, -3, 5);
     scene.add(fill);
 
