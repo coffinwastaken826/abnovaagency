@@ -15,11 +15,9 @@ export default function Footer() {
             <p style={{ marginTop: 16, maxWidth: 320 }}>
               A digital marketing agency helping brands grow online: SEO, ads, social, video, web, branding and email, delivered worldwide.
             </p>
-            <p style={{ marginTop: 14 }}>
+            <p className="foot-contact">
               <a href={`mailto:${site.email}`}>{site.email}</a>
-              <br />
               <a href={site.phoneHref}>{site.phoneDisplay}</a>
-              {' · '}
               <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer">WhatsApp</a>
             </p>
             <address style={{ marginTop: 12, fontStyle: 'normal', color: 'var(--muted)', fontSize: '.95rem', maxWidth: 320 }}>
@@ -55,7 +53,9 @@ export default function Footer() {
             </ul>
           </nav>
         </div>
-        <div className="foot-bottom">
+      </div>
+      <div className="foot-bottom">
+        <div className="wrap foot-bottom-inner">
           <span>© {new Date().getFullYear()} {site.name}. All rights reserved.</span>
           <span>Digital marketing, delivered worldwide.</span>
         </div>

@@ -54,8 +54,8 @@ header.site{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:mi
 .nav-links a:hover{color:var(--accent-light);border-bottom-color:var(--accent)}
 .nav .btn{min-height:46px;padding:10px 24px;font-size:.82rem;border-radius:999px}
 .burger{display:none;width:46px;height:46px;flex:none;place-items:center;background:var(--accent-strong);border:none;color:#fff;border-radius:999px;font-size:1.15rem;cursor:pointer}
-@media(max-width:1100px){.nav-links{gap:18px;font-size:.82rem}}
-@media(max-width:900px){
+@media(max-width:1150px){.nav{gap:14px;padding-left:18px}.logo{font-size:1.12rem}.logo img{width:38px;height:38px}.nav-links{gap:16px;font-size:.8rem;letter-spacing:.1em}.nav .btn{padding:10px 18px}}
+@media(max-width:1024px){
   .nav{padding:8px 8px 8px 18px}
   .burger{display:grid}
   .nav-links{display:none;position:absolute;top:calc(100% + 10px);left:0;right:0;flex-direction:column;align-items:stretch;background:rgba(13,13,16,.94);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);border:1px solid rgba(255,255,255,.14);border-radius:26px;padding:14px;gap:4px;box-shadow:0 24px 54px rgba(0,0,0,.45)}
@@ -208,33 +208,49 @@ header.site{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:mi
 /* form */
 .form{display:grid;gap:16px}
 .form label{font-weight:600;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);display:grid;gap:7px}
-.form input,.form select,.form textarea{background:#fff;border:1px solid var(--line);border-radius:4px;padding:14px 16px;color:var(--ink);font:inherit;letter-spacing:normal;text-transform:none}
+.form input,.form select,.form textarea{background:#fff;border:1px solid var(--line);border-radius:4px;padding:14px 16px;color:var(--ink);font:inherit;font-size:16px;min-height:52px;letter-spacing:normal;text-transform:none;width:100%}
 .form input::placeholder,.form textarea::placeholder{color:var(--faint)}
 .form select option{color:var(--ink);background:#fff}
 .form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(230,43,74,.18)}
 /* footer */
 footer.site{background:var(--black);color:#fff;padding:78px 0 0;margin-top:0}
 footer.site p{color:var(--muted-dark)}
-.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
-@media(max-width:860px){.foot{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.foot{grid-template-columns:1fr}}
-.foot-head{font-family:var(--font-head);font-weight:800;text-transform:uppercase;margin-bottom:20px;font-size:1rem;letter-spacing:.14em;color:#fff}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:56px}
+.foot-head{font-family:var(--font-head);font-weight:800;text-transform:uppercase;margin-bottom:14px;font-size:1rem;letter-spacing:.14em;color:#fff}
 .foot ul{list-style:none;display:grid;gap:2px}
 .foot a{color:var(--muted-dark);font-size:.95rem}
-.foot ul a{display:flex;align-items:center;min-height:40px}
+.foot ul a{display:flex;align-items:center;min-height:44px;padding:4px 0}
 .foot a:hover{color:var(--accent-light)}
-.foot address{color:var(--muted-dark)!important}
-/* right padding clears the fixed WhatsApp circle (56px wide, 20px
-   from the viewport edge) so it never covers the right-hand line */
-.foot-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#08080a;border-top:1px solid var(--line-dark);margin-top:56px;padding:22px 96px 22px 0;color:#9a9aa6;font-size:.9rem}
+.foot address{color:var(--muted-dark)!important;line-height:1.7}
+.foot-contact{margin-top:10px;display:grid;justify-items:start}
+.foot-contact a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:#fff;word-break:break-word}
+.foot-contact a:hover{color:var(--accent-light)}
+/* full-bleed bottom bar: dark strip spans the whole width, inner
+   wrap aligns copyright left / tagline right; right padding clears
+   the fixed WhatsApp circle (56px wide, 20px from viewport edge) */
+.foot-bottom{background:#08080a;border-top:1px solid var(--line-dark);color:#9a9aa6;font-size:.9rem}
+.foot-bottom-inner{display:flex;justify-content:space-between;align-items:center;gap:8px 24px;flex-wrap:wrap;padding-top:20px;padding-bottom:20px;padding-right:88px}
 .foot-bottom span{min-width:0}
+@media(max-width:1024px){
+  .foot{grid-template-columns:1fr 1fr 1fr;gap:36px}
+  .foot>div:first-child{grid-column:1/-1}
+  .foot>div:first-child p,.foot>div:first-child address{max-width:520px!important}
+}
 @media(max-width:900px){
   footer.site{padding-top:60px}
-  /* stacked and centred, with clear space below the text for the
-     floating WhatsApp button (56px tall, 14px from the bottom) */
-  .foot-bottom{flex-direction:column;align-items:center;text-align:center;gap:6px;padding:22px 0 calc(88px + env(safe-area-inset-bottom))}
+  .foot{padding-bottom:44px}
+  /* stacked, left aligned, right padding keeps both lines clear of
+     the floating WhatsApp circle without a big empty gap below */
+  .foot-bottom-inner{flex-direction:column;align-items:flex-start;gap:4px;padding-top:18px;padding-bottom:calc(18px + env(safe-area-inset-bottom));padding-right:84px}
 }
-@media(max-width:520px){.foot{gap:32px}.foot-bottom{margin-top:44px}}
+@media(max-width:640px){
+  .foot{grid-template-columns:1fr 1fr;gap:28px 22px}
+  .foot-head{margin-bottom:8px}
+}
+@media(max-width:400px){
+  .foot{grid-template-columns:1fr;gap:26px}
+  .foot-bottom{font-size:.86rem}
+}
 .blog-card time{display:inline-block;color:var(--accent-strong);font-size:.8rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px}
 .dark .blog-card time{color:var(--accent-light)}
 /* floating WhatsApp: logo only, circular on all screen sizes */
@@ -252,7 +268,7 @@ footer.site p{color:var(--muted-dark)}
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23e62b4a' stroke-width='2.5'/%3E%3C/svg%3E");
   background-repeat:no-repeat;background-position:right 16px center;
   border:1px solid var(--line);border-radius:4px;color:var(--ink);
-  font:inherit;padding:14px 44px 14px 16px;
+  font:inherit;font-size:16px;min-height:52px;padding:14px 44px 14px 16px;
 }
 .service-picker select{flex:1;min-width:min(320px,100%);font-weight:600;box-shadow:var(--shadow)}
 .service-picker select:hover,.form select:hover{border-color:var(--accent)}
@@ -264,3 +280,56 @@ footer.site p{color:var(--muted-dark)}
 .chip-link{display:inline-flex;align-items:center;min-height:44px;padding:9px 20px;border-radius:999px;border:1.5px solid rgba(255,255,255,.45);color:#fff;font-family:var(--font-head);font-weight:700;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;transition:background .2s,border-color .2s,color .2s}
 .chip-link:hover{background:var(--accent-strong);border-color:var(--accent-strong);color:#fff}
 .blog-section{scroll-margin-top:110px}
+
+/* responsive pass: tablet + handy devices (360-1024) */
+.chip-bar{justify-content:center}
+@media(max-width:1024px){
+  .section{padding:80px 0}
+  .split{gap:40px}
+  .hero{padding:172px 0 104px}
+  .page-hero{padding:156px 0 68px}
+}
+@media(max-width:768px){
+  .section-head{margin-bottom:42px}
+  .cta{padding:56px 28px}
+  .card{padding:28px 24px}
+  .prose h2{font-size:1.65rem}
+  .stat{padding:20px 10px}
+  .stat span{letter-spacing:.1em;font-size:.74rem}
+  .service-picker{flex-direction:column;align-items:stretch;gap:12px}
+  .service-picker label{text-align:center}
+  .service-picker select{width:100%}
+}
+@media(max-width:640px){
+  .wrap{width:94%}
+  .lead{font-size:1rem}
+  .hero .lead{font-size:1.04rem}
+  .hero-note{font-size:.8rem;letter-spacing:.04em;line-height:1.9}
+  .hero-cta{flex-direction:column;align-items:center;gap:12px;margin-top:30px}
+  .hero-cta .btn{width:min(100%,340px)}
+  .cta{padding:48px 20px}
+  .cta .btn{width:min(100%,340px)}
+  .card{padding:26px 22px}
+  .step{padding:28px 22px}
+  .faq summary{padding:18px 18px;font-size:.95rem}
+  .faq div{padding:0 18px 20px}
+  .about-visual .chip{padding:10px 13px;font-size:.76rem}
+  .about-visual .chip b{font-size:1.2rem}
+  .about-visual .chip.c1{right:5%;top:8%}
+  .about-visual .chip.c2{left:5%;bottom:8%}
+  .about-visual .chip.c3{right:6%;bottom:32%}
+  .kicker{letter-spacing:.2em;font-size:.78rem}
+  .chip-link{padding:9px 16px;font-size:.78rem}
+  .btn{padding:14px 24px}
+}
+@media(max-width:400px){
+  h1{font-size:2.35rem}
+  .page-hero h1{font-size:2rem}
+  h2{font-size:1.75rem}
+  .logo{font-size:1.02rem;gap:8px}
+  .logo img{width:36px;height:36px}
+  .hero{padding:140px 0 72px}
+  .page-hero{padding:132px 0 56px}
+  .card.service-card,.card.service-card .card-content{min-height:400px}
+  .card.service-card .card-content{padding:24px 22px 26px}
+}
