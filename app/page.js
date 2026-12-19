@@ -44,14 +44,24 @@ export default function Home() {
             planned around one thing: turning attention into customers for your business.
           </p>
           <div className="hero-cta">
-            <Link href="/contact/" className="btn btn-grad">Start a Project →</Link>
-            <Link href="/services/" className="btn btn-ghost">View Services</Link>
+            <Link href="/contact/" className="btn btn-grad">Start a Project ↗</Link>
+            <Link href="/services/" className="btn btn-ghost">View Services ↗</Link>
           </div>
+          <span className="hero-badge" aria-hidden="true">9 Services ↗ One Team</span>
           <p className="hero-note">Free, no-pressure first conversation · Plain-language reporting · Worldwide delivery</p>
         </div>
       </section>
 
-      <section className="section" style={{ paddingTop: 30 }}>
+
+      <div className="marquee" aria-hidden="true">
+        <div className="marquee-track">
+          {[0, 1].map((n) => (
+            <span key={n}>SEO <b>✦</b> Google Ads <b>✦</b> TikTok Ads <b>✦</b> YouTube Ads <b>✦</b> Social Media <b>✦</b> Video &amp; Design <b>✦</b> Web Design <b>✦</b> Branding <b>✦</b> Email Marketing <b>✦</b>&nbsp;</span>
+          ))}
+        </div>
+      </div>
+
+      <section className="section" style={{ paddingTop: 54 }}>
         <div className="wrap">
           <div className="stats">
             <div className="stat"><b>9</b><span>Core Services</span></div>
@@ -70,7 +80,7 @@ export default function Home() {
             <p className="lead">Pick a single service or let us run the full system — each one is built to feed the others.</p>
           </div>
           <div className="grid grid-3">
-            {services.map((s) => <ServiceCard key={s.slug} s={s} />)}
+            {services.map((s, i) => <ServiceCard key={s.slug} s={s} num={i + 1} />)}
           </div>
         </div>
       </section>
@@ -125,7 +135,7 @@ export default function Home() {
               <div>{a}</div>
             </details>
           ))}
-          <p style={{ marginTop: 18 }}><Link href="/faq/" style={{ color: '#b3481a', fontWeight: 800 }}>See all FAQs →</Link></p>
+          <p style={{ marginTop: 18 }}><Link href="/faq/" style={{ color: '#0a0a0a', background: '#d8ff3e', padding: '0 4px', fontWeight: 800 }}>See all FAQs ↗</Link></p>
         </div>
       </section>
 
@@ -134,8 +144,8 @@ export default function Home() {
           <div className="cta">
             <h2>Ready to grow your brand?</h2>
             <p>Tell us where you are and where you want to be. We will reply with honest next steps and a plan that fits your budget.</p>
-            <Link href="/contact/" className="btn btn-grad">Get a Free Quote →</Link>
-            <p style={{ marginTop: 16, fontSize: '.92rem' }}>Prefer email? <a href={`mailto:${site.email}`} style={{ color: '#b3481a', fontWeight: 800 }}>{site.email}</a></p>
+            <Link href="/contact/" className="btn btn-grad">Get a Free Quote ↗</Link>
+            <p style={{ marginTop: 16, fontSize: '.92rem' }}>Prefer email? <a href={`mailto:${site.email}`} style={{ color: '#0a0a0a', background: '#d8ff3e', padding: '0 4px', fontWeight: 800 }}>{site.email}</a></p>
           </div>
         </div>
       </section>

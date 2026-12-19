@@ -1,6 +1,6 @@
 # Abnova Agency
 
-Digital marketing agency website — Next.js (App Router, JavaScript, static export) + Three.js animated hero. Cream + burnt orange warm editorial identity (big serif type, chunky borders).
+Digital marketing agency website — Next.js (App Router, JavaScript, static export) + Three.js animated hero. Bold Studio Brutalist digital-agency identity (off-white, black, acid yellow, huge condensed type, marquee).
 
 - Domain: https://www.abnovaagency.com
 - Vercel project name: `abnovaagency` (abnovaagency.vercel.app)

@@ -31,15 +31,15 @@ export default function Contact() {
           <div>
             <div className="card" style={{ marginBottom: 22 }}>
               <h3 style={{ marginBottom: 12 }}>Email us</h3>
-              <p><a href={`mailto:${site.email}`} style={{ color: '#b3481a', fontWeight: 800 }}>{site.email}</a></p>
+              <p><a href={`mailto:${site.email}`} style={{ color: '#0a0a0a', background: '#d8ff3e', padding: '0 4px', fontWeight: 800 }}>{site.email}</a></p>
               <p style={{ marginTop: 10 }}>Prefer to write directly? Email us any time and tell us which service you are interested in.</p>
             </div>
             <div className="card" style={{ marginBottom: 22 }}>
               <h3 style={{ marginBottom: 12 }}>Call or WhatsApp</h3>
-              <p><a href={site.phoneHref} style={{ color: '#b3481a', fontWeight: 800 }}>{site.phoneDisplay}</a></p>
+              <p><a href={site.phoneHref} style={{ color: '#0a0a0a', background: '#d8ff3e', padding: '0 4px', fontWeight: 800 }}>{site.phoneDisplay}</a></p>
               <p style={{ marginTop: 10 }}>
                 Prefer to message?{' '}
-                <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer" style={{ color: '#b3481a', fontWeight: 800 }}>
+                <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer" style={{ color: '#0a0a0a', background: '#d8ff3e', padding: '0 4px', fontWeight: 800 }}>
                   WhatsApp us on {site.whatsappDisplay}
                 </a>{' '}
                 and we will get back to you as soon as we can.

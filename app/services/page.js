@@ -28,7 +28,7 @@ export default function Services() {
       <section className="section">
         <div className="wrap">
           <div className="grid grid-3">
-            {services.map((s) => <ServiceCard key={s.slug} s={s} />)}
+            {services.map((s, i) => <ServiceCard key={s.slug} s={s} num={i + 1} />)}
           </div>
           <div className="cta" style={{ marginTop: 54 }}>
             <h2>Not sure where to start?</h2>
