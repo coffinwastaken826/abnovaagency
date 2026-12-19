@@ -1,0 +1,20 @@
+# Abnova Agency
+
+> Digital marketing agency offering nine services worldwide: SEO, Google Ads, TikTok Ads, YouTube Ads, social media management, video editing and creative design, website design and development, branding and copywriting, and email marketing automation.
+
+## Services
+- [Search Engine Optimization (SEO)](https://www.abnovaagency.com/services/seo/): Rank Higher. Get Found. Grow Faster.
+- [Google Ads (Smart & PPC)](https://www.abnovaagency.com/services/google-ads/): Target Right. Spend Smart. Get Results.
+- [TikTok Ads](https://www.abnovaagency.com/services/tiktok-ads/): Short Videos. Big Opportunities.
+- [YouTube Ads](https://www.abnovaagency.com/services/youtube-ads/): Tell Your Story. Reach Millions.
+- [Social Media Management](https://www.abnovaagency.com/services/social-media-management/): Engage. Build. Grow.
+- [Video Editing & Creative Design](https://www.abnovaagency.com/services/video-editing/): Stunning Visuals. Lasting Impressions.
+- [Website Design & Development](https://www.abnovaagency.com/services/web-design/): Modern Websites. Real Business Growth.
+- [Branding & Copywriting](https://www.abnovaagency.com/services/branding/): Words That Sell. Ideas That Connect.
+- [Email Marketing & Automation](https://www.abnovaagency.com/services/email-marketing/): Nurture Leads. Boost Sales.
+
+## Company
+- [About](https://www.abnovaagency.com/about/)
+- [Blog](https://www.abnovaagency.com/blog/)
+- [FAQ](https://www.abnovaagency.com/faq/)
+- [Contact](https://www.abnovaagency.com/contact/)

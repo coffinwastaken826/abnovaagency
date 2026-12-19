@@ -1,0 +1,60 @@
+import Link from 'next/link';
+import { site } from '../lib/site';
+import { services } from '../lib/services';
+
+export default function Footer() {
+  return (
+    <footer className="site">
+      <div className="wrap">
+        <div className="foot">
+          <div>
+            <Link href="/" className="logo">
+              <img src="/assets/logo.png" alt="" width="40" height="40" />
+              <span>Abnova <em>Agency</em></span>
+            </Link>
+            <p style={{ marginTop: 16, maxWidth: 320 }}>
+              A digital marketing agency helping brands grow online — SEO, ads, social, video, web, branding and email, delivered worldwide.
+            </p>
+            <p style={{ marginTop: 14 }}>
+              <a href={`mailto:${site.email}`}>{site.email}</a>
+              <br />
+              <span>{site.phoneDisplay}</span>
+            </p>
+          </div>
+          <div>
+            <h4>Services</h4>
+            <ul>
+              {services.slice(0, 5).map((s) => (
+                <li key={s.slug}><Link href={`/services/${s.slug}/`}>{s.short}</Link></li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h4>More Services</h4>
+            <ul>
+              {services.slice(5).map((s) => (
+                <li key={s.slug}><Link href={`/services/${s.slug}/`}>{s.short}</Link></li>
+              ))}
+              <li><Link href="/services/">All Services</Link></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Company</h4>
+            <ul>
+              <li><Link href="/about/">About Us</Link></li>
+              <li><Link href="/blog/">Blog</Link></li>
+              <li><Link href="/faq/">FAQ</Link></li>
+              <li><Link href="/contact/">Contact</Link></li>
+              <li><Link href="/privacy/">Privacy Policy</Link></li>
+              <li><Link href="/terms/">Terms of Service</Link></li>
+            </ul>
+          </div>
+        </div>
+        <div className="foot-bottom">
+          <span>© {new Date().getFullYear()} {site.name}. All rights reserved.</span>
+          <span>Digital marketing, delivered worldwide.</span>
+        </div>
+      </div>
+    </footer>
+  );
+}
