@@ -38,6 +38,8 @@ export default function Home() {
         <img
           className="hero-photo"
           src="/images/hero-team.webp"
+          srcSet="/images/hero-team-768.webp 768w, /images/hero-team-1280.webp 1280w, /images/hero-team.webp 1920w"
+          sizes="100vw"
           alt="The Abnova Agency team discussing digital marketing strategy around a table, with campaign charts on a screen behind them"
           width="1920"
           height="1080"
