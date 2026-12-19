@@ -33,6 +33,7 @@ export default async function ServicePage({ params }) {
     description: s.blurb,
     url: `${site.url}/services/${s.slug}/`,
     serviceType: s.title,
+    image: `${site.url}${s.image}`,
     provider: { '@id': `${site.url}/#organization` },
     areaServed: 'Worldwide',
   };
@@ -51,7 +52,18 @@ export default async function ServicePage({ params }) {
       <JsonLd data={serviceLd} />
       <JsonLd data={faqLd} />
       <JsonLd data={breadcrumbLd([['Home', '/'], ['Services', '/services/'], [s.title, `/services/${s.slug}/`]])} />
-      <section className="page-hero">
+      <section className="page-hero has-img">
+        <img
+          className="page-hero-bg"
+          src={s.image}
+          srcSet={`${s.image.replace('.webp', '-768.webp')} 768w, ${s.image} 1200w`}
+          sizes="100vw"
+          alt={s.imageAlt}
+          width="1200"
+          height="800"
+          fetchPriority="high"
+          decoding="async"
+        />
         <div className="wrap">
           <span className="kicker">{s.short}</span>
           <h1>{s.title}</h1>
