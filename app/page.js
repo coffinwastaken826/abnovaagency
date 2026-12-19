@@ -59,7 +59,6 @@ export default function Home() {
             <Link href="/contact/" className="btn btn-ghost">Start a Project</Link>
           </div>
           <p className="hero-note">Free, no-pressure first conversation · Plain-language reporting · Worldwide delivery</p>
-          <div className="hero-dots" aria-hidden="true"><i className="on" /><i /><i /></div>
         </div>
       </section>
 

@@ -83,9 +83,6 @@ header.site{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:mi
     radial-gradient(ellipse 98% 76% at 50% 46%,rgba(0,0,0,.86) 0%,rgba(0,0,0,.7) 56%,rgba(0,0,0,.34) 82%,transparent 96%),
     linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.24) 32%,rgba(0,0,0,.24) 68%,rgba(0,0,0,.68) 100%)}
 }
-.hero-dots{display:flex;gap:9px;justify-content:center;margin-top:44px;position:relative;z-index:2}
-.hero-dots i{width:11px;height:11px;border-radius:50%;border:2px solid rgba(255,255,255,.55)}
-.hero-dots i.on{background:var(--accent);border-color:var(--accent)}
 .page-hero{position:relative;padding:172px 0 76px;background:var(--black);overflow:hidden;text-align:center}
 .page-hero::before{content:"";position:absolute;inset:0;background:
   linear-gradient(115deg,transparent 81%,rgba(230,43,74,.72) 81.2%,rgba(230,43,74,.72) 87.5%,transparent 87.7%),
