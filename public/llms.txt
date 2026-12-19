@@ -23,13 +23,83 @@
 - [FAQ](https://www.abnovaagency.com/faq/)
 - [Contact](https://www.abnovaagency.com/contact/)
 
-## Blog guides
+## Blog guides: Search Engine Optimization (SEO)
+Section: https://www.abnovaagency.com/blog/#seo
 - [How SEO Actually Grows a Business in 2026](https://www.abnovaagency.com/blog/seo-guide/)
+- [SEO vs Google Ads: Which Is Better?](https://www.abnovaagency.com/blog/seo-vs-google-ads/)
+- [7 SEO Mistakes That Kill Your Rankings](https://www.abnovaagency.com/blog/seo-mistakes-to-avoid/)
+- [Technical SEO Checklist for Small Sites](https://www.abnovaagency.com/blog/technical-seo-checklist/)
+- [How Much Does SEO Cost in the UK?](https://www.abnovaagency.com/blog/seo-cost-uk/)
+- [Local SEO in the UK: Rank in Your Area](https://www.abnovaagency.com/blog/local-seo-uk-guide/)
+
+## Blog guides: Google Ads (Smart & PPC)
+Section: https://www.abnovaagency.com/blog/#google-ads
 - [Google Ads Without the Waste: A Practical Guide](https://www.abnovaagency.com/blog/google-ads-guide/)
+- [Google Ads for Small Businesses](https://www.abnovaagency.com/blog/google-ads-for-small-business/)
+- [Quality Score: How to Improve It](https://www.abnovaagency.com/blog/google-ads-quality-score/)
+- [Search vs Performance Max Campaigns](https://www.abnovaagency.com/blog/search-vs-performance-max/)
+- [Google Ads Mistakes Wasting Your Budget](https://www.abnovaagency.com/blog/google-ads-mistakes/)
+- [How Much Do Google Ads Cost in the UK?](https://www.abnovaagency.com/blog/google-ads-cost-uk/)
+
+## Blog guides: TikTok Ads
+Section: https://www.abnovaagency.com/blog/#tiktok-ads
 - [TikTok Ads That Stop the Scroll](https://www.abnovaagency.com/blog/tiktok-ads-guide/)
+- [TikTok Ads Mistakes to Avoid](https://www.abnovaagency.com/blog/tiktok-ads-mistakes/)
+- [Spark Ads: A Beginner Guide](https://www.abnovaagency.com/blog/tiktok-spark-ads-guide/)
+- [TikTok Ads vs Meta Ads Compared](https://www.abnovaagency.com/blog/tiktok-ads-vs-meta-ads/)
+- [TikTok Ad Creative That Converts](https://www.abnovaagency.com/blog/tiktok-ad-creative-tips/)
+- [How Much Do TikTok Ads Cost?](https://www.abnovaagency.com/blog/tiktok-ads-cost/)
+
+## Blog guides: YouTube Ads
+Section: https://www.abnovaagency.com/blog/#youtube-ads
 - [YouTube Ads: Turning Viewers Into Customers](https://www.abnovaagency.com/blog/youtube-ads-guide/)
+- [YouTube Ads Mistakes to Avoid](https://www.abnovaagency.com/blog/youtube-ads-mistakes/)
+- [YouTube Remarketing That Works](https://www.abnovaagency.com/blog/youtube-remarketing-guide/)
+- [YouTube Ads for Small Businesses](https://www.abnovaagency.com/blog/youtube-ads-for-small-business/)
+- [YouTube Ad Formats Explained](https://www.abnovaagency.com/blog/youtube-ad-formats-explained/)
+- [How Much Do YouTube Ads Cost?](https://www.abnovaagency.com/blog/youtube-ads-cost/)
+
+## Blog guides: Social Media Management
+Section: https://www.abnovaagency.com/blog/#social-media-management
 - [Social Media Management That Builds Trust](https://www.abnovaagency.com/blog/social-media-management-guide/)
+- [How to Increase Social Engagement](https://www.abnovaagency.com/blog/social-media-engagement-tips/)
+- [How Often Should You Post?](https://www.abnovaagency.com/blog/how-often-to-post-on-social-media/)
+- [Social Media Mistakes Brands Make](https://www.abnovaagency.com/blog/social-media-mistakes-brands-make/)
+- [Social Media for Small Businesses](https://www.abnovaagency.com/blog/social-media-for-small-business/)
+- [How to Plan a Content Calendar](https://www.abnovaagency.com/blog/social-media-content-calendar/)
+
+## Blog guides: Video Editing & Creative Design
+Section: https://www.abnovaagency.com/blog/#video-editing
 - [Why Video Editing Quality Decides Your Results](https://www.abnovaagency.com/blog/video-editing-guide/)
+- [Video Content for Social Media](https://www.abnovaagency.com/blog/video-content-for-social-media/)
+- [Reels Editing Mistakes to Avoid](https://www.abnovaagency.com/blog/reels-editing-mistakes/)
+- [Video Ads That Actually Convert](https://www.abnovaagency.com/blog/video-ads-that-convert/)
+- [Short-Form Video Editing Tips](https://www.abnovaagency.com/blog/short-form-video-editing-tips/)
+- [How Much Does Video Editing Cost?](https://www.abnovaagency.com/blog/video-editing-cost-guide/)
+
+## Blog guides: Website Design & Development
+Section: https://www.abnovaagency.com/blog/#web-design
 - [What Makes a Website Actually Convert](https://www.abnovaagency.com/blog/web-design-guide/)
+- [Mobile-Friendly Website Guide](https://www.abnovaagency.com/blog/mobile-friendly-website-guide/)
+- [Website Redesign Checklist](https://www.abnovaagency.com/blog/website-redesign-checklist/)
+- [Landing Page Design That Converts](https://www.abnovaagency.com/blog/landing-page-design-tips/)
+- [Website Speed Tips That Matter](https://www.abnovaagency.com/blog/website-speed-optimisation-tips/)
+- [How Much Does a Website Cost in the UK?](https://www.abnovaagency.com/blog/website-design-cost-uk/)
+
+## Blog guides: Branding & Copywriting
+Section: https://www.abnovaagency.com/blog/#branding
 - [Branding and Copywriting: Words That Sell](https://www.abnovaagency.com/blog/branding-guide/)
+- [Logo Design Mistakes to Avoid](https://www.abnovaagency.com/blog/logo-design-mistakes/)
+- [How to Define Your Brand Voice](https://www.abnovaagency.com/blog/brand-voice-guide/)
+- [Rebranding Checklist for Businesses](https://www.abnovaagency.com/blog/rebranding-checklist/)
+- [Copywriting Tips That Sell](https://www.abnovaagency.com/blog/copywriting-tips-that-sell/)
+- [Brand Identity: A Beginner Guide](https://www.abnovaagency.com/blog/brand-identity-guide/)
+
+## Blog guides: Email Marketing & Automation
+Section: https://www.abnovaagency.com/blog/#email-marketing
 - [Email Automation That Sells While You Sleep](https://www.abnovaagency.com/blog/email-marketing-guide/)
+- [Email Marketing Mistakes to Avoid](https://www.abnovaagency.com/blog/email-marketing-mistakes/)
+- [How to Grow Your Email List](https://www.abnovaagency.com/blog/email-list-building-tips/)
+- [Subject Lines That Get Opened](https://www.abnovaagency.com/blog/email-subject-lines-that-get-opened/)
+- [Abandoned Cart Emails That Recover Sales](https://www.abnovaagency.com/blog/abandoned-cart-emails-guide/)
+- [Email Marketing for Small Business](https://www.abnovaagency.com/blog/email-marketing-for-small-business/)
