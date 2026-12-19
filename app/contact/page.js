@@ -15,7 +15,18 @@ export default function Contact() {
     <>
       <JsonLd data={breadcrumbLd([['Home', '/'], ['Contact', '/contact/']])} />
       <JsonLd data={webPageLd({ type: 'ContactPage', name: 'Contact Abnova Agency', description: metadata.description, path: '/contact/' })} />
-      <section className="page-hero">
+      <section className="page-hero has-img">
+        <img
+          className="page-hero-bg"
+          src="/images/contact-hero.webp"
+          srcSet="/images/contact-hero-768.webp 768w, /images/contact-hero-1280.webp 1280w, /images/contact-hero.webp 1920w"
+          sizes="100vw"
+          alt="Smiling marketing consultant on a video call with a client in a bright office"
+          width="1920"
+          height="900"
+          fetchPriority="high"
+          decoding="async"
+        />
         <div className="wrap">
           <span className="kicker">Contact</span>
           <h1>Let&apos;s grow your <span className="grad-text">brand</span></h1>

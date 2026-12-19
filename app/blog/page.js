@@ -26,7 +26,18 @@ export default function Blog() {
     <>
       <JsonLd data={breadcrumbLd([['Home', '/'], ['Blog', '/blog/']])} />
       <JsonLd data={webPageLd({ type: 'CollectionPage', name: 'Digital Marketing Blog & Guides', description: metadata.description, path: '/blog/' })} />
-      <section className="page-hero">
+      <section className="page-hero has-img">
+        <img
+          className="page-hero-bg"
+          src="/images/blog-hero.webp"
+          srcSet="/images/blog-hero-768.webp 768w, /images/blog-hero-1280.webp 1280w, /images/blog-hero.webp 1920w"
+          sizes="100vw"
+          alt="Content writer writing digital marketing blog guides at a bright desk with a laptop and notebook"
+          width="1920"
+          height="900"
+          fetchPriority="high"
+          decoding="async"
+        />
         <div className="wrap">
           <span className="kicker">Blog</span>
           <h1>Marketing guides that <span className="grad-text">actually help</span></h1>

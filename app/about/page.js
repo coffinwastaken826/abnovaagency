@@ -14,7 +14,18 @@ export default function About() {
     <>
       <JsonLd data={breadcrumbLd([['Home', '/'], ['About', '/about/']])} />
       <JsonLd data={webPageLd({ type: 'AboutPage', name: 'About Abnova Agency', description: metadata.description, path: '/about/' })} />
-      <section className="page-hero">
+      <section className="page-hero has-img">
+        <img
+          className="page-hero-bg"
+          src="/images/about-hero.webp"
+          srcSet="/images/about-hero-768.webp 768w, /images/about-hero-1280.webp 1280w, /images/about-hero.webp 1920w"
+          sizes="100vw"
+          alt="Abnova Agency digital marketing team collaborating in a bright office"
+          width="1920"
+          height="900"
+          fetchPriority="high"
+          decoding="async"
+        />
         <div className="wrap">
           <span className="kicker">About Us</span>
           <h1>One agency. <span className="grad-text">Every channel.</span></h1>

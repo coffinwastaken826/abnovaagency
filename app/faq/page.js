@@ -37,7 +37,18 @@ export default function Faq() {
     <>
       <JsonLd data={faqLd} />
       <JsonLd data={breadcrumbLd([['Home', '/'], ['FAQ', '/faq/']])} />
-      <section className="page-hero">
+      <section className="page-hero has-img">
+        <img
+          className="page-hero-bg"
+          src="/images/faq-hero.webp"
+          srcSet="/images/faq-hero-768.webp 768w, /images/faq-hero-1280.webp 1280w, /images/faq-hero.webp 1920w"
+          sizes="100vw"
+          alt="Friendly support specialist with a headset answering digital marketing questions for a customer"
+          width="1920"
+          height="900"
+          fetchPriority="high"
+          decoding="async"
+        />
         <div className="wrap">
           <span className="kicker">FAQ</span>
           <h1>Questions, <span className="grad-text">answered</span></h1>
