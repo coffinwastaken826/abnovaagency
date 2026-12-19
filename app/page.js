@@ -3,6 +3,7 @@ import ServiceCard from '../components/ServiceCard';
 import JsonLd from '../components/JsonLd';
 import { services } from '../lib/services';
 import { posts } from '../lib/posts';
+import { blogImage } from '../lib/blogImages';
 import { pageMeta } from '../lib/seo';
 import { site } from '../lib/site';
 
@@ -165,6 +166,7 @@ export default function Home() {
           <div className="grid grid-3">
             {[...posts].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3).map((post) => (
               <Link key={post.slug} href={`/blog/${post.slug}/`} className="card blog-card" style={{ display: 'block' }}>
+                <img className="blog-thumb" src={blogImage(post.slug).src} srcSet={blogImage(post.slug).srcSet} sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 33vw" alt={blogImage(post.slug).alt} width="1200" height="800" loading="lazy" decoding="async" />
                 <time dateTime={post.date}>{new Date(post.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</time>
                 <h3>{post.title}</h3>
                 <p style={{ marginTop: 10 }}>{post.excerpt}</p>

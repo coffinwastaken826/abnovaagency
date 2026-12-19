@@ -333,3 +333,32 @@ footer.site p{color:var(--muted-dark)}
   .card.service-card,.card.service-card .card-content{min-height:400px}
   .card.service-card .card-content{padding:24px 22px 26px}
 }
+
+/* blog featured images: card thumbnails */
+.card.blog-card{overflow:hidden}
+.blog-thumb{display:block;width:calc(100% + 60px);max-width:none;margin:-34px -30px 22px;aspect-ratio:3/2;object-fit:cover;object-position:center;transition:transform .5s ease}
+.card.blog-card:hover .blog-thumb{transform:scale(1.05)}
+
+/* hover polish (transform/opacity only) */
+.btn{transition:background .25s,color .25s,transform .25s,box-shadow .25s,filter .25s}
+.btn:hover{filter:brightness(1.06);box-shadow:0 16px 34px rgba(13,13,16,.22)}
+.btn-grad:hover{box-shadow:0 16px 36px rgba(230,43,74,.4)}
+.nav-links a{position:relative;transition:color .25s}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+.nav-links a:hover::after{transform:scaleX(1)}
+.foot a{transition:color .25s,transform .25s}
+.foot ul a:hover{transform:translateX(3px)}
+.card{transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+.chip-link{transition:background .25s,border-color .25s,color .25s,transform .25s}
+.chip-link:hover{transform:translateY(-2px)}
+
+/* scroll reveal (hidden state only when JS adds .reveal-init) */
+.reveal-init .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease-out,transform .65s ease-out;transition-delay:var(--reveal-delay,0ms);will-change:opacity,transform}
+.reveal-init .reveal.revealed{opacity:1;transform:none}
+.reveal-init .card.reveal.revealed{transition:opacity .65s ease-out,transform .3s ease,box-shadow .3s ease,border-color .3s ease;transition-delay:0ms}
+.reveal-init .card.reveal.revealed:hover{transform:translateY(-6px)}
+@media(prefers-reduced-motion:reduce){
+  .reveal-init .reveal{opacity:1;transform:none;transition:none}
+  .blog-thumb,.btn,.nav-links a::after,.foot a,.chip-link{transition:none}
+  .card.blog-card:hover .blog-thumb,.chip-link:hover,.foot ul a:hover{transform:none}
+}

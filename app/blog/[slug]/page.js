@@ -4,6 +4,7 @@ import JsonLd from '../../../components/JsonLd';
 import { posts, postBySlug } from '../../../lib/posts';
 import { serviceBySlug } from '../../../lib/services';
 import { pageMeta, breadcrumbLd } from '../../../lib/seo';
+import { blogImage } from '../../../lib/blogImages';
 import { site } from '../../../lib/site';
 
 export function generateStaticParams() {
@@ -22,7 +23,8 @@ export async function generateMetadata({ params }) {
     type: 'article',
     publishedTime: p.date,
     modifiedTime: p.modified || p.date,
-    imageAlt: `${p.title}, ${site.name} digital marketing guide`,
+    imageAlt: blogImage(p.slug).alt,
+    image: { url: `${site.url}/images/blog/${p.slug}.webp`, width: 1200, height: 800, alt: blogImage(p.slug).alt },
   });
 }
 
@@ -62,7 +64,7 @@ export default async function BlogPost({ params }) {
     datePublished: p.date,
     dateModified: p.modified || p.date,
     inLanguage: 'en-GB',
-    image: `${site.url}/assets/og-image.png`,
+    image: `${site.url}/images/blog/${p.slug}.webp`,
     author: { '@id': `${site.url}/#organization` },
     publisher: { '@id': `${site.url}/#organization` },
     mainEntityOfPage: `${site.url}/blog/${p.slug}/`,
@@ -86,7 +88,18 @@ export default async function BlogPost({ params }) {
       <JsonLd data={articleLd} />
       {faqLd && <JsonLd data={faqLd} />}
       <JsonLd data={breadcrumbLd([['Home', '/'], ['Blog', '/blog/'], ...(svc ? [[`${svc.short} Guides`, `/blog/#${svc.slug}`]] : []), [p.title, `/blog/${p.slug}/`]])} />
-      <section className="page-hero">
+      <section className="page-hero has-img">
+        <img
+          className="page-hero-bg"
+          src={blogImage(p.slug).src}
+          srcSet={blogImage(p.slug).srcSet}
+          sizes="100vw"
+          alt={blogImage(p.slug).alt}
+          width="1200"
+          height="800"
+          fetchPriority="high"
+          decoding="async"
+        />
         <div className="wrap" style={{ maxWidth: 860 }}>
           <span className="kicker">Blog{svc ? ` · ${svc.short}` : ''}</span>
           <h1>{p.title}</h1>
@@ -134,6 +147,7 @@ export default async function BlogPost({ params }) {
           <div className="grid grid-3" style={{ marginTop: 22 }}>
             {siblings.map((o) => (
               <Link key={o.slug} href={`/blog/${o.slug}/`} className="card blog-card" style={{ display: 'block' }}>
+                <img className="blog-thumb" src={blogImage(o.slug).src} srcSet={blogImage(o.slug).srcSet} sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 33vw" alt={blogImage(o.slug).alt} width="1200" height="800" loading="lazy" decoding="async" />
                 <h3 style={{ marginBottom: 10 }}>{o.title}</h3>
                 <p>{o.excerpt}</p>
                 <span className="more">Read the guide →</span>

@@ -4,6 +4,7 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 import JsonLd from '../components/JsonLd';
 import WhatsAppFloat from '../components/WhatsAppFloat';
+import Reveal from '../components/Reveal';
 import { site } from '../lib/site';
 import { orgLd, websiteLd } from '../lib/seo';
 
@@ -49,6 +50,7 @@ export default function RootLayout({ children }) {
         <main>{children}</main>
         <Footer />
         <WhatsAppFloat />
+        <Reveal />
       </body>
     </html>
   );
