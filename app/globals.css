@@ -26,6 +26,9 @@ p{color:var(--muted)}
 .section{padding:96px 0;position:relative}
 .section.soft{background:var(--soft)}
 .section.dark{background:var(--black);color:#fff}
+/* homepage services band: white background, dark heading, crimson accent */
+.section.services-band{background:#fff}
+.section.services-band .grad-text{color:var(--accent-strong)}
 .section.dark h2,.section.dark h3{color:#fff}
 .section.dark p{color:var(--muted-dark)}
 .kicker{display:inline-block;color:var(--accent-strong);font-size:.82rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase}

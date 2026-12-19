@@ -63,7 +63,7 @@ export default function Home() {
       </section>
 
 
-      <section className="section dark">
+      <section className="section services-band">
         <div className="wrap">
           <div className="section-head">
             <span className="kicker">Services We Are Offering</span>
