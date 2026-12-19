@@ -45,6 +45,7 @@ export default function Footer() {
             <p className="foot-head">Company</p>
             <ul>
               <li><Link href="/about/">About Us</Link></li>
+              <li><Link href="/packages/">Packages</Link></li>
               <li><Link href="/blog/">Blog</Link></li>
               <li><Link href="/faq/">FAQ</Link></li>
               <li><Link href="/contact/">Contact</Link></li>

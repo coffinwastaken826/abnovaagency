@@ -1,11 +1,24 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { site } from '../lib/site';
 import { services } from '../lib/services';
+
+const packageOptions = [
+  { id: 'launch', label: 'Launch package' },
+  { id: 'growth', label: 'Growth package' },
+  { id: 'scale', label: 'Scale package' },
+];
 
 export default function ContactForm() {
   const [form, setForm] = useState({ name: '', email: '', service: services[0].title, message: '' });
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
+
+  // Preselect a package when arriving from /packages/?package=launch etc.
+  useEffect(() => {
+    const pkg = new URLSearchParams(window.location.search).get('package');
+    const match = packageOptions.find((p) => p.id === pkg);
+    if (match) setForm((f) => ({ ...f, service: match.label }));
+  }, []);
 
   const mailto = () => {
     const subject = encodeURIComponent(`New enquiry: ${form.service} from ${form.name || 'Website visitor'}`);
@@ -28,6 +41,7 @@ export default function ContactForm() {
       <label>
         Service you are interested in
         <select value={form.service} onChange={set('service')}>
+          {packageOptions.map((p) => <option key={p.id} value={p.label}>{p.label}</option>)}
           {services.map((s) => <option key={s.slug} value={s.title}>{s.title}</option>)}
           <option value="Not sure yet">Not sure yet, please advise me</option>
         </select>

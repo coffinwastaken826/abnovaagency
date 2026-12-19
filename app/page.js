@@ -156,6 +156,37 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="section dark packages-band">
+        <div className="wrap">
+          <div className="section-head">
+            <span className="kicker">Our Packages</span>
+            <h2>Start where you are. <span className="grad-text">Scale when you are ready.</span></h2>
+            <p className="lead">Three customised packages for every stage: Launch to get found, Growth to keep growing, Scale to go global. Clear quote before any work starts.</p>
+          </div>
+          <div className="package-grid">
+            <article className="card package-card">
+              <span className="package-kicker">Get found</span>
+              <h3>Launch</h3>
+              <p className="package-blurb">For new and small businesses getting online properly, with brand basics, a website, local SEO and starter content.</p>
+              <Link href="/packages/" className="btn btn-ghost-light">View Packages</Link>
+            </article>
+            <article className="card package-card featured">
+              <span className="package-badge">Most Popular</span>
+              <span className="package-kicker">Keep growing</span>
+              <h3>Growth</h3>
+              <p className="package-blurb">For businesses ready to add steady customers every month, with ongoing SEO, ads, social, video and email.</p>
+              <Link href="/packages/" className="btn btn-grad">View Packages</Link>
+            </article>
+            <article className="card package-card">
+              <span className="package-kicker">Go global</span>
+              <h3>Scale</h3>
+              <p className="package-blurb">For established brands that want to lead in several markets, with multi-channel campaigns and a dedicated team.</p>
+              <Link href="/packages/" className="btn btn-ghost-light">View Packages</Link>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <section className="section soft">
         <div className="wrap">
           <div className="section-head">

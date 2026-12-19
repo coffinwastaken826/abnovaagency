@@ -9,6 +9,7 @@ export default function sitemap() {
   const entries = [
     { path: '/', lastModified: base, changeFrequency: 'weekly', priority: 1 },
     { path: '/services/', lastModified: base, changeFrequency: 'monthly', priority: 0.9 },
+    { path: '/packages/', lastModified: base, changeFrequency: 'monthly', priority: 0.9 },
     ...services.map((s) => ({ path: `/services/${s.slug}/`, lastModified: base, changeFrequency: 'monthly', priority: 0.8 })),
     { path: '/about/', lastModified: base, changeFrequency: 'monthly', priority: 0.6 },
     { path: '/contact/', lastModified: base, changeFrequency: 'monthly', priority: 0.7 },
