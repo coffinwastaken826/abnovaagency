@@ -216,18 +216,29 @@ footer.site p{color:var(--muted-dark)}
 @media(max-width:860px){.foot{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.foot{grid-template-columns:1fr}}
 .foot-head{font-family:var(--font-head);font-weight:800;text-transform:uppercase;margin-bottom:20px;font-size:1rem;letter-spacing:.14em;color:#fff}
-.foot ul{list-style:none;display:grid;gap:11px}
+.foot ul{list-style:none;display:grid;gap:2px}
 .foot a{color:var(--muted-dark);font-size:.95rem}
+.foot ul a{display:flex;align-items:center;min-height:40px}
 .foot a:hover{color:var(--accent-light)}
 .foot address{color:var(--muted-dark)!important}
-.foot-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#08080a;border-top:1px solid var(--line-dark);margin-top:56px;padding:22px 0;color:#9a9aa6;font-size:.9rem}
+/* right padding clears the fixed WhatsApp pill (about 166px wide, 20px
+   from the viewport edge) so it never covers the right-hand line */
+.foot-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#08080a;border-top:1px solid var(--line-dark);margin-top:56px;padding:22px 196px 22px 0;color:#9a9aa6;font-size:.9rem}
+.foot-bottom span{min-width:0}
+@media(max-width:900px){
+  footer.site{padding-top:60px}
+  /* stacked and centred, with clear space below the text for the
+     floating WhatsApp button (52px tall, 14px from the bottom) */
+  .foot-bottom{flex-direction:column;align-items:center;text-align:center;gap:6px;padding:22px 0 calc(96px + env(safe-area-inset-bottom))}
+}
+@media(max-width:520px){.foot{gap:32px}.foot-bottom{margin-top:44px}}
 .blog-card time{display:inline-block;color:var(--accent-strong);font-size:.8rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px}
 .dark .blog-card time{color:var(--accent-light)}
 /* floating WhatsApp */
 .wa-float{position:fixed;right:20px;bottom:20px;z-index:60;display:inline-flex;align-items:center;gap:9px;background:#25d366;color:#06281a;font-weight:700;font-size:.92rem;padding:13px 20px 13px 16px;border-radius:50px;box-shadow:0 14px 34px rgba(13,13,16,.28);transition:transform .2s}
 .wa-float:hover{transform:translateY(-3px)}
 .wa-float svg{flex:none}
-@media(max-width:520px){.wa-float{right:14px;bottom:14px;padding:13px}.wa-float span{display:none}}
+@media(max-width:520px){.wa-float{right:14px;bottom:calc(14px + env(safe-area-inset-bottom));padding:13px}.wa-float span{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.btn,.wa-float{transition:none}}
 /* service selector dropdown (/services) */
 .service-picker{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:38px auto 0;max-width:680px;justify-content:center}
