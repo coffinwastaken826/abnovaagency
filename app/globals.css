@@ -338,9 +338,6 @@ footer.site p{color:var(--muted-dark)}
 .btn{transition:background .25s,color .25s,transform .25s,box-shadow .25s,filter .25s}
 .btn:hover{filter:brightness(1.06);box-shadow:0 16px 34px rgba(13,13,16,.22)}
 .btn-grad:hover{box-shadow:0 16px 36px rgba(230,43,74,.4)}
-/* nav quote button stays completely still on hover (scoped: hero/CTA buttons keep their hover) */
-.nav-links a.btn.nav-quote{transition:none}
-.nav-links a.btn.nav-quote:hover{background:var(--accent-strong);color:#fff;transform:none;filter:none;box-shadow:0 12px 28px rgba(230,43,74,.32);text-decoration:none}
 .nav-links a{position:relative;transition:color .25s}
 .nav-links a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
 .nav-links a:not(.btn):hover::after,.nav-links a:not(.btn):focus-visible::after,.nav-links a:not(.btn).active::after{transform:scaleX(1)}

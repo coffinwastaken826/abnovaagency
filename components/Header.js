@@ -28,7 +28,7 @@ export default function Header() {
               {n.label}
             </Link>
           ))}
-          <Link href="/contact/" className="btn btn-grad nav-quote" onClick={() => setOpen(false)}>Get a Free Quote</Link>
+          <Link href="/contact/" className="btn btn-grad" onClick={() => setOpen(false)}>Get a Free Quote</Link>
         </nav>
       </div>
     </header>
