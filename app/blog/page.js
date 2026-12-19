@@ -3,7 +3,6 @@ import { posts } from '../../lib/posts';
 import { services } from '../../lib/services';
 import JsonLd from '../../components/JsonLd';
 import { pageMeta, breadcrumbLd, webPageLd } from '../../lib/seo';
-import { blogImage } from '../../lib/blogImages';
 
 export const metadata = pageMeta({
   title: 'Digital Marketing Blog & Guides | Abnova Agency',
@@ -66,7 +65,6 @@ export default function Blog() {
             <div className="grid grid-3">
               {items.map((p) => (
                 <Link key={p.slug} href={`/blog/${p.slug}/`} className="card blog-card" style={{ display: 'block' }}>
-                  <img className="blog-thumb" src={blogImage(p.slug).src} srcSet={blogImage(p.slug).srcSet} sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 33vw" alt={blogImage(p.slug).alt} width="1200" height="800" loading="lazy" decoding="async" />
                   <time dateTime={p.date}>{fmt(p.date)}</time>
                   <h3 style={{ margin: '10px 0' }}>{p.title}</h3>
                   <p>{p.excerpt}</p>

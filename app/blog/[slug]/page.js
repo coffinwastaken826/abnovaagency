@@ -147,7 +147,6 @@ export default async function BlogPost({ params }) {
           <div className="grid grid-3" style={{ marginTop: 22 }}>
             {siblings.map((o) => (
               <Link key={o.slug} href={`/blog/${o.slug}/`} className="card blog-card" style={{ display: 'block' }}>
-                <img className="blog-thumb" src={blogImage(o.slug).src} srcSet={blogImage(o.slug).srcSet} sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 33vw" alt={blogImage(o.slug).alt} width="1200" height="800" loading="lazy" decoding="async" />
                 <h3 style={{ marginBottom: 10 }}>{o.title}</h3>
                 <p>{o.excerpt}</p>
                 <span className="more">Read the guide →</span>
