@@ -8,9 +8,8 @@ export default function Footer() {
       <div className="wrap">
         <div className="foot">
           <div>
-            <Link href="/" className="logo">
-              <img src="/assets/logo.png" alt="Abnova Agency logo" width="40" height="40" />
-              <span>Abnova <em>Agency</em></span>
+            <Link href="/" className="logo" aria-label="Abnova Agency home">
+              <img src="/images/abnova-agency-logo.webp" alt="Abnova Agency logo" width="720" height="121" />
             </Link>
             <p style={{ marginTop: 16, maxWidth: 320 }}>
               A digital marketing agency helping brands grow online: SEO, ads, social, video, web, branding and email, delivered worldwide.
