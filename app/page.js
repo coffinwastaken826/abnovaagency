@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import ThreeHero from '../components/ThreeHero';
 import ServiceCard from '../components/ServiceCard';
 import JsonLd from '../components/JsonLd';
 import { services } from '../lib/services';
@@ -36,7 +35,15 @@ export default function Home() {
     <>
       <JsonLd data={faqLd} />
       <section className="hero">
-        <ThreeHero />
+        <img
+          className="hero-photo"
+          src="/images/hero-team.webp"
+          alt="The Abnova Agency team discussing digital marketing strategy around a table, with campaign charts on a screen behind them"
+          width="1920"
+          height="1080"
+          fetchPriority="high"
+          decoding="async"
+        />
         <div className="hero-scrim" aria-hidden="true" />
         <div className="wrap hero-inner">
           <span className="kicker">Welcome to Abnova Agency</span>
