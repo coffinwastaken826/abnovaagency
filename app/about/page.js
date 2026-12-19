@@ -28,9 +28,9 @@ export default function About() {
         <div className="wrap split">
           <div className="prose">
             <p style={{ fontSize: '1.08rem' }}>
-              We bring nine core services under one roof — SEO, Google Ads, TikTok Ads, YouTube Ads,
+              We bring nine core services under one roof, SEO, Google Ads, TikTok Ads, YouTube Ads,
               social media management, video editing and creative design, website design and
-              development, branding and copywriting, and email marketing automation — so your whole
+              development, branding and copywriting, and email marketing automation, so your whole
               marketing system pulls in the same direction.
             </p>
             <p>
@@ -69,7 +69,7 @@ export default function About() {
               <ul className="checks">
                 <li>Marketing is measured by customers, not clicks.</li>
                 <li>Creative and data belong in the same conversation.</li>
-                <li>Consistency compounds — systems beat bursts.</li>
+                <li>Consistency compounds, systems beat bursts.</li>
                 <li>Honest advice builds longer relationships.</li>
               </ul>
             </div>

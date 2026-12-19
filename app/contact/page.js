@@ -21,7 +21,7 @@ export default function Contact() {
           <h1>Let&apos;s grow your <span className="grad-text">brand</span></h1>
           <p className="lead">
             Tell us about your business and where you want to be. We will reply with honest next
-            steps and a plan sized to your budget — no pressure, no obligation.
+            steps and a plan sized to your budget, no pressure, no obligation.
           </p>
         </div>
       </section>

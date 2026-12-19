@@ -39,7 +39,7 @@ export default function Services() {
           </div>
           <div className="cta" style={{ marginTop: 54 }}>
             <h2>Not sure where to start?</h2>
-            <p>Tell us about your business and goals — we will recommend the highest-value first step, honestly and without pressure.</p>
+            <p>Tell us about your business and goals, we will recommend the highest-value first step, honestly and without pressure.</p>
             <Link href="/contact/" className="btn btn-grad">Get a Free Quote →</Link>
           </div>
         </div>

@@ -24,7 +24,7 @@ export default function Privacy() {
         <div className="wrap prose" style={{ maxWidth: 860 }}>
           <h2>Information we collect</h2>
           <p>
-            When you contact us through this website or by email, we collect the details you provide —
+            When you contact us through this website or by email, we collect the details you provide , 
             typically your name, email address, the service you are interested in and your message.
             We only collect what we need to respond to your enquiry and, if we work together, to
             deliver our services.

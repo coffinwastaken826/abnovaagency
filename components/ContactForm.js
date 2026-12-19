@@ -8,7 +8,7 @@ export default function ContactForm() {
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
 
   const mailto = () => {
-    const subject = encodeURIComponent(`New enquiry: ${form.service} — ${form.name || 'Website visitor'}`);
+    const subject = encodeURIComponent(`New enquiry: ${form.service} from ${form.name || 'Website visitor'}`);
     const body = encodeURIComponent(
       `Name: ${form.name}\nEmail: ${form.email}\nService interested in: ${form.service}\n\n${form.message}`
     );
@@ -29,7 +29,7 @@ export default function ContactForm() {
         Service you are interested in
         <select value={form.service} onChange={set('service')}>
           {services.map((s) => <option key={s.slug} value={s.title}>{s.title}</option>)}
-          <option value="Not sure yet">Not sure yet — advise me</option>
+          <option value="Not sure yet">Not sure yet, please advise me</option>
         </select>
       </label>
       <label>

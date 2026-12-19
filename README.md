@@ -1,6 +1,6 @@
 # Abnova Agency
 
-Digital marketing agency website — Next.js (App Router, JavaScript, static export) + Three.js animated hero. Digital-agency identity in the style of the Meipaly theme layout (black/white/red, diagonal hero shapes, centred section heads) — original code and copy throughout.
+Digital marketing agency website, Next.js (App Router, JavaScript, static export) + Three.js animated hero. Digital-agency identity in the style of the Meipaly theme layout (black/white/red, diagonal hero shapes, centred section heads), original code and copy throughout.
 
 - Domain: https://www.abnovaagency.com
 - Vercel project name: `abnovaagency` (abnovaagency.vercel.app)

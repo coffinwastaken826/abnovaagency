@@ -15,8 +15,8 @@ export const metadata = pageMeta({
 
 const faqs = [
   ['What does Abnova Agency do?', 'We are a full-service digital marketing agency: SEO, Google Ads, TikTok Ads, YouTube Ads, social media management, video editing and creative design, website design and development, branding and copywriting, and email marketing automation.'],
-  ['Do you work with businesses outside your country?', 'Yes — we work with clients worldwide. Everything from strategy calls to reporting is handled online, in plain language, wherever you are based.'],
-  ['How do we get started?', 'Send us a message through the contact page telling us about your business and goals. We will reply with honest next steps and a plan sized to your budget — no pressure and no obligation.'],
+  ['Do you work with businesses outside your country?', 'Yes, we work with clients worldwide. Everything from strategy calls to reporting is handled online, in plain language, wherever you are based.'],
+  ['How do we get started?', 'Send us a message through the contact page telling us about your business and goals. We will reply with honest next steps and a plan sized to your budget, no pressure and no obligation.'],
   ['Can you handle everything, or just one service?', 'Either. Many clients start with one service, such as SEO or ads, then expand as results come in. Because everything sits under one roof, your campaigns, content and website reinforce each other.'],
 ];
 
@@ -51,7 +51,7 @@ export default function Home() {
           <span className="kicker">Welcome to Abnova Agency</span>
           <h1>Digital Marketing <span className="grad-text">Agency</span></h1>
           <p className="lead">
-            SEO, ads, social, video, web design, branding and email — nine services under one roof,
+            SEO, ads, social, video, web design, branding and email: nine services under one roof,
             planned around one thing: turning attention into customers for your business.
           </p>
           <div className="hero-cta">
@@ -69,7 +69,7 @@ export default function Home() {
           <div className="section-head">
             <span className="kicker">Services We Are Offering</span>
             <h2>We design digital growth that helps <span className="grad-text">businesses grow</span></h2>
-            <p className="lead">Pick a single service or let us run the full system — each one is built to feed the others.</p>
+            <p className="lead">Pick a single service or let us run the full system; each one is built to feed the others.</p>
           </div>
           <div className="grid grid-3">
             {services.map((s, i) => <ServiceCard key={s.slug} s={s} num={i + 1} />)}
@@ -91,7 +91,7 @@ export default function Home() {
             <p className="lead" style={{ marginBottom: 18 }}>
               Abnova Agency brings SEO, paid ads, social media, video, web design, branding and
               email together under one roof, so every part of your marketing pulls in the same
-              direction — towards enquiries and sales.
+              direction, towards enquiries and sales.
             </p>
             <div className="hero-cta" style={{ justifyContent: 'flex-start', marginTop: 8 }}>
               <Link href="/about/" className="btn btn-grad">Learn More</Link>
@@ -116,18 +116,18 @@ export default function Home() {
             <h2 style={{ margin: '16px 0 14px' }}>Marketing measured by <span className="grad-text">customers</span>, not clicks</h2>
             <p className="lead">
               Plenty of agencies report impressions and followers. We report enquiries, sales and what
-              happens next — then improve the work against those numbers every month.
+              happens next, then improve the work against those numbers every month.
             </p>
             <div className="hero-cta">
               <Link href="/about/" className="btn btn-ghost">About the Agency</Link>
             </div>
           </div>
           <ul className="checks">
-            <li><strong>One team, nine services</strong> — your ads, content, website and email finally pull in the same direction.</li>
-            <li><strong>Plain-language reporting</strong> — what we did, what it produced, what happens next. No jargon walls.</li>
-            <li><strong>Creative built to convert</strong> — hooks, copy and design tested against real results, not opinions.</li>
-            <li><strong>Worldwide delivery</strong> — strategy, production and reporting handled online, wherever you are.</li>
-            <li><strong>Honest advice</strong> — if a service is not right for your stage or budget, we will tell you.</li>
+            <li><strong>One team, nine services</strong>: your ads, content, website and email finally pull in the same direction.</li>
+            <li><strong>Plain-language reporting</strong>: what we did, what it produced, what happens next. No jargon walls.</li>
+            <li><strong>Creative built to convert</strong>: hooks, copy and design tested against real results, not opinions.</li>
+            <li><strong>Worldwide delivery</strong>: strategy, production and reporting handled online, wherever you are.</li>
+            <li><strong>Honest advice</strong>: if a service is not right for your stage or budget, we will tell you.</li>
           </ul>
         </div>
       </section>

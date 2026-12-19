@@ -30,7 +30,7 @@ export default function Blog() {
         <div className="wrap">
           <span className="kicker">Blog</span>
           <h1>Marketing guides that <span className="grad-text">actually help</span></h1>
-          <p className="lead">Plain-language guides to every service we offer — what works, what wastes money, and how to get results. Pick a topic:</p>
+          <p className="lead">Plain-language guides to every service we offer: what works, what wastes money, and how to get results. Pick a topic:</p>
           <nav className="chip-bar" aria-label="Blog categories">
             {byService.map(({ service: s }) => (
               <a key={s.slug} href={`#${s.slug}`} className="chip-link">{s.short}</a>

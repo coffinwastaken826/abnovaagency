@@ -13,7 +13,7 @@ export default function Footer() {
               <span>Abnova <em>Agency</em></span>
             </Link>
             <p style={{ marginTop: 16, maxWidth: 320 }}>
-              A digital marketing agency helping brands grow online — SEO, ads, social, video, web, branding and email, delivered worldwide.
+              A digital marketing agency helping brands grow online: SEO, ads, social, video, web, branding and email, delivered worldwide.
             </p>
             <p style={{ marginTop: 14 }}>
               <a href={`mailto:${site.email}`}>{site.email}</a>

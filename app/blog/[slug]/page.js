@@ -22,7 +22,7 @@ export async function generateMetadata({ params }) {
     type: 'article',
     publishedTime: p.date,
     modifiedTime: p.modified || p.date,
-    imageAlt: `${p.title} — ${site.name} digital marketing guide`,
+    imageAlt: `${p.title}, ${site.name} digital marketing guide`,
   });
 }
 
