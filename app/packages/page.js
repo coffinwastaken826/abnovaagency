@@ -145,7 +145,7 @@ export default function Packages() {
         </div>
       </section>
 
-      <section className="section dark packages-band">
+      <section className="section packages-band packages-light">
         <div className="wrap">
           <div className="section-head">
             <span className="kicker">Choose Your Stage</span>
@@ -182,7 +182,7 @@ export default function Packages() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section packages-light">
         <div className="wrap">
           <div className="section-head">
             <span className="kicker">How It Works</span>
@@ -204,7 +204,7 @@ export default function Packages() {
         </div>
       </section>
 
-      <section className="section soft">
+      <section className="section packages-light">
         <div className="wrap">
           <div className="section-head">
             <span className="kicker">Package Questions</span>
@@ -219,7 +219,7 @@ export default function Packages() {
         </div>
       </section>
 
-      <section className="section" style={{ paddingTop: 10 }}>
+      <section className="section packages-light" style={{ paddingTop: 10 }}>
         <div className="wrap">
           <div className="cta">
             <span className="kicker" style={{ color: '#ec5f77' }}>Start Today</span>

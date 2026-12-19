@@ -379,3 +379,21 @@ footer.site p{color:var(--muted-dark)}
 .btn-ghost-light:hover{background:#fff;color:var(--ink)}
 .package-note{text-align:center;margin-top:40px;color:var(--muted-dark)}
 @media(max-width:640px){.card.package-card{padding:32px 24px}}
+
+/* packages page: whole page below hero on white (like homepage services band) */
+.section.packages-light{background:#fff;color:var(--ink)}
+.section.packages-light .grad-text{color:var(--accent-strong)}
+.section.packages-light .kicker{color:var(--accent-strong)}
+.section.packages-light p{color:var(--muted)}
+.section.packages-light .inline-link{color:var(--accent-strong)}
+.packages-light .card.package-card{background:#fff;border:1px solid var(--line);border-top:4px solid transparent;box-shadow:var(--shadow);color:var(--ink)}
+.packages-light .card.package-card:hover{border-top-color:var(--accent);box-shadow:var(--shadow-hover)}
+.packages-light .card.package-card.featured{border:2px solid var(--accent);box-shadow:0 24px 54px rgba(230,43,74,.22)}
+.packages-light .package-kicker{color:var(--accent-strong)}
+.packages-light .card.package-card h3{color:var(--ink)}
+.packages-light .package-blurb{color:var(--muted)}
+.packages-light .package-features li{color:var(--ink)}
+.packages-light .package-features li::before{background:#fbeef0;border-color:var(--accent);color:var(--accent-strong)}
+.packages-light .btn-ghost-light{background:transparent;color:var(--ink);border-color:var(--ink)}
+.packages-light .btn-ghost-light:hover{background:var(--ink);color:#fff}
+.packages-light .package-note{color:var(--muted)}
