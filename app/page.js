@@ -125,7 +125,7 @@ export default function Home() {
               <div>{a}</div>
             </details>
           ))}
-          <p style={{ marginTop: 18 }}><Link href="/faq/" style={{ color: '#ffb59a', fontWeight: 800 }}>See all FAQs →</Link></p>
+          <p style={{ marginTop: 18 }}><Link href="/faq/" style={{ color: '#b3481a', fontWeight: 800 }}>See all FAQs →</Link></p>
         </div>
       </section>
 
@@ -135,7 +135,7 @@ export default function Home() {
             <h2>Ready to grow your brand?</h2>
             <p>Tell us where you are and where you want to be. We will reply with honest next steps and a plan that fits your budget.</p>
             <Link href="/contact/" className="btn btn-grad">Get a Free Quote →</Link>
-            <p style={{ marginTop: 16, fontSize: '.92rem' }}>Prefer email? <a href={`mailto:${site.email}`} style={{ color: '#ffb59a', fontWeight: 800 }}>{site.email}</a></p>
+            <p style={{ marginTop: 16, fontSize: '.92rem' }}>Prefer email? <a href={`mailto:${site.email}`} style={{ color: '#b3481a', fontWeight: 800 }}>{site.email}</a></p>
           </div>
         </div>
       </section>

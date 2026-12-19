@@ -1,5 +1,5 @@
 import './globals.css';
-import { Cormorant_Garamond, Jost } from 'next/font/google';
+import { Playfair_Display, Archivo } from 'next/font/google';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import JsonLd from '../components/JsonLd';
@@ -7,18 +7,18 @@ import WhatsAppFloat from '../components/WhatsAppFloat';
 import { site } from '../lib/site';
 import { orgLd, websiteLd } from '../lib/seo';
 
-const cormorant = Cormorant_Garamond({
+const playfair = Playfair_Display({
   subsets: ['latin'],
-  weight: ['500', '600', '700'],
+  weight: ['700', '800', '900'],
   style: ['normal', 'italic'],
-  variable: '--font-cormorant',
+  variable: '--font-playfair',
   display: 'swap',
 });
 
-const jost = Jost({
+const archivo = Archivo({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-jost',
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-archivo',
   display: 'swap',
 });
 
@@ -37,12 +37,12 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: '#2b0e18',
+  themeColor: '#f8ecd9',
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${jost.variable}`}>
+    <html lang="en" className={`${playfair.variable} ${archivo.variable}`}>
       <body>
         <JsonLd data={orgLd} />
         <JsonLd data={websiteLd} />
