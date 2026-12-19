@@ -2,11 +2,11 @@
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 
-// Animated WebGL hero: bold black / acid-yellow geometric shapes (icosahedra,
-// torus rings, cubes) and particles on off-white — Bold Studio Brutalist.
+// Animated WebGL hero: red / white / grey geometric shapes (icosahedra,
+// torus rings, cubes) and particles on the dark agency banner.
 // Performance-safe: capped DPR, fewer shapes/particles on mobile, pauses when
 // the tab is hidden, respects prefers-reduced-motion, and silently
-// falls back to the off-white CSS grid hero if WebGL is unavailable.
+// falls back to the dark CSS diagonal hero if WebGL is unavailable.
 export default function ThreeHero() {
   const ref = useRef(null);
 
@@ -32,7 +32,7 @@ export default function ThreeHero() {
     const group = new THREE.Group();
     scene.add(group);
 
-    const palette = [0xd8ff3e, 0x0a0a0a, 0xfffdf6, 0xd8ff3e, 0x0a0a0a];
+    const palette = [0xe0104e, 0xffffff, 0x8a8a96, 0xff5c86, 0xe0104e];
 
     // Floating geometric shapes
     const orbs = [];
@@ -48,14 +48,14 @@ export default function ThreeHero() {
       const scale = 0.55 + Math.random() * 1.15;
       const wire = i % 5 === 3;
       const mat = wire
-        ? new THREE.MeshBasicMaterial({ color: 0x0a0a0a, wireframe: true, transparent: true, opacity: 0.75 })
+        ? new THREE.MeshBasicMaterial({ color: 0xffffff, wireframe: true, transparent: true, opacity: 0.55 })
         : new THREE.MeshStandardMaterial({
             color: palette[i % palette.length],
             roughness: 0.42,
             metalness: 0.04,
             flatShading: true,
             emissive: palette[i % palette.length],
-            emissiveIntensity: palette[i % palette.length] === 0xd8ff3e ? 0.18 : 0.02,
+            emissiveIntensity: palette[i % palette.length] === 0xe0104e ? 0.35 : 0.05,
             transparent: true,
             opacity: 0.97,
           });
@@ -99,12 +99,12 @@ export default function ThreeHero() {
     pGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
     const particles = new THREE.Points(
       pGeo,
-      new THREE.PointsMaterial({ color: 0x0a0a0a, size: 0.05, transparent: true, opacity: 0.55 })
+      new THREE.PointsMaterial({ color: 0xff5c86, size: 0.05, transparent: true, opacity: 0.7 })
     );
     group.add(particles);
 
     scene.add(new THREE.AmbientLight(0xffffff, 1.15));
-    const key = new THREE.PointLight(0xd8ff3e, 38, 30);
+    const key = new THREE.PointLight(0xe0104e, 42, 30);
     key.position.set(5, 4, 6);
     scene.add(key);
     const fill = new THREE.PointLight(0xffffff, 30, 30);

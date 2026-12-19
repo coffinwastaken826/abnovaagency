@@ -3,6 +3,7 @@ import ThreeHero from '../components/ThreeHero';
 import ServiceCard from '../components/ServiceCard';
 import JsonLd from '../components/JsonLd';
 import { services } from '../lib/services';
+import { posts } from '../lib/posts';
 import { pageMeta } from '../lib/seo';
 import { site } from '../lib/site';
 
@@ -37,46 +38,27 @@ export default function Home() {
       <section className="hero">
         <ThreeHero />
         <div className="wrap hero-inner">
-          <span className="kicker">Digital Marketing Agency · Worldwide</span>
-          <h1>We Grow <span className="grad-text">Brands Online</span></h1>
+          <span className="kicker">Welcome to Abnova Agency</span>
+          <h1>Digital Marketing <span className="grad-text">Agency</span></h1>
           <p className="lead">
             SEO, ads, social, video, web design, branding and email — nine services under one roof,
             planned around one thing: turning attention into customers for your business.
           </p>
           <div className="hero-cta">
-            <Link href="/contact/" className="btn btn-grad">Start a Project ↗</Link>
-            <Link href="/services/" className="btn btn-ghost">View Services ↗</Link>
+            <Link href="/services/" className="btn btn-grad">Discover More</Link>
+            <Link href="/contact/" className="btn btn-ghost">Start a Project</Link>
           </div>
-          <span className="hero-badge" aria-hidden="true">9 Services ↗ One Team</span>
           <p className="hero-note">Free, no-pressure first conversation · Plain-language reporting · Worldwide delivery</p>
+          <div className="hero-dots" aria-hidden="true"><i className="on" /><i /><i /></div>
         </div>
       </section>
 
 
-      <div className="marquee" aria-hidden="true">
-        <div className="marquee-track">
-          {[0, 1].map((n) => (
-            <span key={n}>SEO <b>✦</b> Google Ads <b>✦</b> TikTok Ads <b>✦</b> YouTube Ads <b>✦</b> Social Media <b>✦</b> Video &amp; Design <b>✦</b> Web Design <b>✦</b> Branding <b>✦</b> Email Marketing <b>✦</b>&nbsp;</span>
-          ))}
-        </div>
-      </div>
-
-      <section className="section" style={{ paddingTop: 54 }}>
-        <div className="wrap">
-          <div className="stats">
-            <div className="stat"><b>9</b><span>Core Services</span></div>
-            <div className="stat"><b>Worldwide</b><span>Clients Everywhere</span></div>
-            <div className="stat"><b>Results-Driven</b><span>Enquiries Over Vanity Metrics</span></div>
-            <div className="stat"><b>One Team</b><span>Strategy to Delivery</span></div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
+      <section className="section dark">
         <div className="wrap">
           <div className="section-head">
-            <span className="kicker">What We Do</span>
-            <h2>Everything your brand needs to <span className="grad-text">grow online</span></h2>
+            <span className="kicker">Services We Are Offering</span>
+            <h2>We design digital growth that helps <span className="grad-text">businesses grow</span></h2>
             <p className="lead">Pick a single service or let us run the full system — each one is built to feed the others.</p>
           </div>
           <div className="grid grid-3">
@@ -86,6 +68,38 @@ export default function Home() {
       </section>
 
       <section className="section">
+        <div className="wrap split">
+          <div className="about-visual" aria-hidden="true">
+            <span className="big-a">A</span>
+            <span className="chip c1"><b>9</b>Core Services</span>
+            <span className="chip c3"><b>1</b>Team, Start to Finish</span>
+            <span className="chip c2"><b>Worldwide</b>Online Delivery</span>
+          </div>
+          <div>
+            <span className="kicker">About Our Agency</span>
+            <h2 style={{ margin: '16px 0 14px' }}>A digital agency built around <span className="grad-text">your growth</span></h2>
+            <p className="lead" style={{ marginBottom: 18 }}>
+              Abnova Agency brings SEO, paid ads, social media, video, web design, branding and
+              email together under one roof, so every part of your marketing pulls in the same
+              direction — towards enquiries and sales.
+            </p>
+            <div className="hero-cta" style={{ justifyContent: 'flex-start', marginTop: 8 }}>
+              <Link href="/about/" className="btn btn-grad">Learn More</Link>
+              <Link href="/contact/" className="btn btn-ghost">Get a Free Quote</Link>
+            </div>
+          </div>
+        </div>
+        <div className="wrap" style={{ marginTop: 64 }}>
+          <div className="stats">
+            <div className="stat"><b>9</b><span>Core Services</span></div>
+            <div className="stat"><b>Worldwide</b><span>Clients Everywhere</span></div>
+            <div className="stat"><b>Results-Driven</b><span>Enquiries Over Vanity Metrics</span></div>
+            <div className="stat"><b>One Team</b><span>Strategy to Delivery</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section soft">
         <div className="wrap split">
           <div>
             <span className="kicker">Why Abnova</span>
@@ -123,6 +137,25 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="section soft">
+        <div className="wrap">
+          <div className="section-head">
+            <span className="kicker">From Our Blog</span>
+            <h2>Guides that help you <span className="grad-text">grow smarter</span></h2>
+          </div>
+          <div className="grid grid-3">
+            {posts.slice(0, 3).map((post) => (
+              <Link key={post.slug} href={`/blog/${post.slug}/`} className="card blog-card" style={{ display: 'block' }}>
+                <time dateTime={post.date}>{new Date(post.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</time>
+                <h3>{post.title}</h3>
+                <p style={{ marginTop: 10 }}>{post.excerpt}</p>
+                <span className="more">Read the guide</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="section">
         <div className="wrap">
           <div className="section-head">
@@ -135,17 +168,18 @@ export default function Home() {
               <div>{a}</div>
             </details>
           ))}
-          <p style={{ marginTop: 18 }}><Link href="/faq/" style={{ color: '#0a0a0a', background: '#d8ff3e', padding: '0 4px', fontWeight: 800 }}>See all FAQs ↗</Link></p>
+          <p style={{ marginTop: 18 }}><Link href="/faq/" style={{ color: '#e0104e', fontWeight: 700 }}>See all FAQs</Link></p>
         </div>
       </section>
 
       <section className="section" style={{ paddingTop: 10 }}>
         <div className="wrap">
           <div className="cta">
-            <h2>Ready to grow your brand?</h2>
+            <span className="kicker" style={{ color: '#ff5c86' }}>Start Today</span>
+            <h2 style={{ marginTop: 16 }}>Let&apos;s get your <span className="grad-text">project started</span></h2>
             <p>Tell us where you are and where you want to be. We will reply with honest next steps and a plan that fits your budget.</p>
-            <Link href="/contact/" className="btn btn-grad">Get a Free Quote ↗</Link>
-            <p style={{ marginTop: 16, fontSize: '.92rem' }}>Prefer email? <a href={`mailto:${site.email}`} style={{ color: '#0a0a0a', background: '#d8ff3e', padding: '0 4px', fontWeight: 800 }}>{site.email}</a></p>
+            <Link href="/contact/" className="btn btn-grad">Get a Free Quote</Link>
+            <p style={{ marginTop: 16, fontSize: '.92rem' }}>Prefer email? <a href={`mailto:${site.email}`} style={{ color: '#e0104e', fontWeight: 700 }}>{site.email}</a></p>
           </div>
         </div>
       </section>

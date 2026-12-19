@@ -1,5 +1,5 @@
 import './globals.css';
-import { Anton, Space_Grotesk } from 'next/font/google';
+import { Archivo, Inter } from 'next/font/google';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import JsonLd from '../components/JsonLd';
@@ -7,17 +7,17 @@ import WhatsAppFloat from '../components/WhatsAppFloat';
 import { site } from '../lib/site';
 import { orgLd, websiteLd } from '../lib/seo';
 
-const anton = Anton({
+const archivo = Archivo({
   subsets: ['latin'],
-  weight: ['400'],
-  variable: '--font-anton',
+  weight: ['600', '700', '800', '900'],
+  variable: '--font-archivo',
   display: 'swap',
 });
 
-const grotesk = Space_Grotesk({
+const inter = Inter({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
-  variable: '--font-grotesk',
+  variable: '--font-inter',
   display: 'swap',
 });
 
@@ -36,12 +36,12 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: '#f4f1ea',
+  themeColor: '#0d0d10',
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${anton.variable} ${grotesk.variable}`}>
+    <html lang="en" className={`${archivo.variable} ${inter.variable}`}>
       <body>
         <JsonLd data={orgLd} />
         <JsonLd data={websiteLd} />
