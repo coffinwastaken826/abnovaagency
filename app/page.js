@@ -79,17 +79,8 @@ export default function Home() {
 
       <section className="section">
         <div className="wrap split">
-          <div className="about-visual">
-            <img
-              src="/images/about-team.webp"
-              srcSet="/images/about-team-768.webp 768w, /images/about-team.webp 1200w"
-              sizes="(max-width: 860px) 92vw, 560px"
-              alt="Abnova Agency digital marketing team celebrating a rising growth chart together"
-              width="1200"
-              height="900"
-              loading="lazy"
-              decoding="async"
-            />
+          <div className="about-visual" aria-hidden="true">
+            <span className="big-a">A</span>
             <span className="chip c1"><b>9</b>Core Services</span>
             <span className="chip c3"><b>1</b>Team, Start to Finish</span>
             <span className="chip c2"><b>Worldwide</b>Online Delivery</span>
